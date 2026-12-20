@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doa Harian Anak</title>
+<meta name="claude:search" content="Kumpulan doa harian untuk anak: sebelum belajar, makan, tidur, bangun tidur, kamar mandi, keluar dan masuk rumah, naik kendaraan, bercermin, untuk orang tua, dan doa kebaikan dunia akhirat. Setiap doa berisi teks Arab, bacaan latin, arti, dan tombol tanda hafal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common.css">
+<style>
+@font-face{font-family:"Scheherazade New";font-weight:400;font-display:swap;src:url(../fonts/sch-400.woff2) format("woff2")}
+.hero{background:#3f9b4a;color:#fff;border-radius:26px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero b{font-size:30px;line-height:1}
+.hero span{opacity:.9}
+.q{width:100%;margin:14px 0 4px;font-size:16px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
+.list{display:grid;gap:12px;margin-top:10px}
+.doa{padding:0;overflow:hidden}
+.doa summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;font-weight:800;font-size:18px}
+.doa summary::-webkit-details-marker{display:none}
+.doa summary i{flex:none;width:40px;height:40px;border-radius:14px;background:#e3f2e5;color:#2b7a36;display:grid;place-items:center;font-style:normal;font-size:16px}
+.doa summary small{margin-inline-start:auto;font-size:13px;font-weight:700;color:#2b7a36}
+.doa[open] summary{border-bottom:2px solid var(--line)}
+.doa .in{padding:12px 16px 16px;display:grid;gap:8px}
+.doa .ar{font-size:clamp(26px,7vw,34px);line-height:2;text-align:right}
+.doa .lt{font-style:italic;color:#8a5a1a}
+.doa .mn{margin:0}
+.st{display:flex;gap:8px;flex-wrap:wrap}
+.st button{padding:4px 14px;font-weight:700;border:2px solid var(--line);background:var(--bg);font-size:15px}
+.st button[aria-pressed=true]{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.st button.s1[aria-pressed=true]{background:#f08c00;border-color:#f08c00}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="bar"><a class="back" href="../index.html#belajar" aria-label="Kembali ke beranda">‹</a><div><h1>Doa Harian</h1><p>Doa-doa pendek untuk anak</p></div></div>
+ <div class="hero"><div><b id="cnt">0/13</b><br><span>doa sudah hafal</span></div><span style="font-size:42px" aria-hidden="true">☾</span></div>
+ <input class="q" id="q" type="search" placeholder="Cari doa, misalnya: makan" aria-label="Cari doa">
+ <div class="list" id="list"></div>
+ <p class="soft" style="font-size:14px;margin-top:16px">Teks doa mengikuti lafaz yang umum diajarkan di Indonesia. Pengajar dapat menyesuaikan dengan pegangan lembaga masing-masing.</p>
+</div>
+<script src="../common.js"></script>
+<script>
+{
+const D=[
+ ["Sebelum belajar","رَضِيتُ بِاللّٰهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ نَبِيًّا وَرَسُولًا، رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا","Radhiitu billaahi rabbaa, wa bil islaami diinaa, wa bi muhammadin nabiyyaw wa rasuulaa. Rabbi zidnii 'ilmaa warzuqnii fahmaa.","Aku rida Allah sebagai Tuhanku, Islam sebagai agamaku, dan Muhammad sebagai nabi dan rasul. Ya Tuhanku, tambahkanlah ilmuku dan berilah aku pemahaman."],
+ ["Sebelum makan","اَللّٰهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ","Allaahumma baarik lanaa fiimaa razaqtanaa wa qinaa 'adzaaban naar.","Ya Allah, berkahilah rezeki yang Engkau berikan kepada kami dan peliharalah kami dari siksa api neraka."],
+ ["Sesudah makan","اَلْحَمْدُ لِلّٰهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ","Alhamdulillaahil ladzii ath'amanaa wa saqaanaa wa ja'alanaa muslimiin.","Segala puji bagi Allah yang telah memberi kami makan dan minum, serta menjadikan kami orang-orang muslim."],
+ ["Sebelum tidur","بِاسْمِكَ اللّٰهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ","Bismikallaahumma ahyaa wa bismika amuut.","Dengan nama-Mu ya Allah aku hidup, dan dengan nama-Mu aku mati."],
+ ["Bangun tidur","اَلْحَمْدُ لِلّٰهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ","Alhamdulillaahil ladzii ahyaanaa ba'da maa amaatanaa wa ilaihin nusyuur.","Segala puji bagi Allah yang menghidupkan kami kembali setelah mematikan kami, dan kepada-Nya kami akan kembali."],
+ ["Masuk kamar mandi","اَللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ","Allaahumma innii a'uudzu bika minal khubutsi wal khabaa-its.","Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan."],
+ ["Keluar kamar mandi","غُفْرَانَكَ","Ghufraanaka.","Aku memohon ampunan-Mu."],
+ ["Keluar rumah","بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ","Bismillaahi tawakkaltu 'alallaah, laa hawla wa laa quwwata illaa billaah.","Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan kecuali dengan pertolongan Allah."],
+ ["Masuk rumah","بِسْمِ اللّٰهِ وَلَجْنَا، وَبِسْمِ اللّٰهِ خَرَجْنَا، وَعَلَى اللّٰهِ رَبِّنَا تَوَكَّلْنَا","Bismillaahi walajnaa, wa bismillaahi kharajnaa, wa 'alallaahi rabbinaa tawakkalnaa.","Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah Tuhan kami, kami bertawakal."],
+ ["Naik kendaraan","سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ","Subhaanalladzii sakhkhara lanaa haadzaa wa maa kunnaa lahuu muqriniin, wa innaa ilaa rabbinaa lamunqalibuun.","Mahasuci Allah yang telah menundukkan kendaraan ini untuk kami, padahal kami sebelumnya tidak mampu menguasainya, dan sesungguhnya kami akan kembali kepada Tuhan kami."],
+ ["Bercermin","اَللّٰهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي","Allaahumma kamaa hassanta khalqii fahassin khuluqii.","Ya Allah, sebagaimana Engkau telah membaguskan rupaku, maka baguskanlah pula akhlakku."],
+ ["Untuk kedua orang tua","رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا","Rabbighfir lii wa liwaalidayya warhamhumaa kamaa rabbayaanii shaghiiraa.","Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah mereka sebagaimana mereka menyayangiku di waktu kecil."],
+ ["Kebaikan dunia akhirat","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","Rabbanaa aatinaa fid dun-yaa hasanah, wa fil aakhirati hasanah, wa qinaa 'adzaaban naar.","Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami dari siksa neraka."]];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const K=IQ.key("iq-hafal");let h=IQ.LS.get(K,{s:{},d:{}});if(!h.d)h.d={};if(!h.s)h.s={};
+function r(){const q=$("q").value.trim().toLowerCase();
+ $("list").innerHTML=D.map((d,i)=>{if(q&&!(d[0]+" "+d[2]+" "+d[3]).toLowerCase().includes(q))return"";const v=h.d[i]||0;
+  return`<details class="card doa"${q?" open":""}><summary><i>${i+1}</i>Doa ${esc(d[0])}<small>${v===2?"✓ Hafal":v===1?"Sedang belajar":""}</small></summary>
+  <div class="in"><p class="ar" style="margin:0">${d[1]}</p><p class="lt" style="margin:0">${esc(d[2])}</p><p class="mn"><b>Artinya:</b> ${esc(d[3])}</p>
+  <div class="st" data-i="${i}"><button class="s1" data-v="1" aria-pressed="${v===1}">Sedang belajar</button><button data-v="2" aria-pressed="${v===2}">✓ Sudah hafal</button></div></div></details>`}).join("")||`<p class="soft">Doa tidak ditemukan.</p>`;
+ $("cnt").textContent=Object.values(h.d).filter(v=>v===2).length+"/"+D.length}
+$("q").oninput=r;
+$("list").onclick=e=>{const b=e.target.closest(".st button");if(!b)return;const i=b.parentNode.dataset.i,v=+b.dataset.v;h.d[i]=h.d[i]===v?0:v;IQ.LS.set(K,h);
+ if(v===2&&h.d[i]===2){IQ.act("doa","Doa "+D[i][0],"doa/index.html");const s=document.createElement("div");s.className="burst";s.textContent="⭐";document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}
+ const open=[...document.querySelectorAll(".doa")].map(d=>d.open);r();document.querySelectorAll(".doa").forEach((d,j)=>d.open=open[j])};
+$("list").addEventListener("toggle",e=>{if(e.target.open){const i=[...document.querySelectorAll(".doa")].indexOf(e.target);IQ.seen("doa","Doa harian","doa/index.html")}},true);
+r();
+}
+</script>
+</body>
+</html>

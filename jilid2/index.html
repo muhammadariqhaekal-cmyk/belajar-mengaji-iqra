@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belajar Iqra' Jilid 2</title>
+<meta name="claude:search" content="Aplikasi interaktif belajar mengaji Iqra' Jilid 2 untuk anak usia 3-7 tahun. Anak belajar bentuk huruf hijaiyah bersambung berharakat fathah, membedakan bacaan pendek dan panjang (fathah dan alif), membaca 19 kata sambung, dan bermain kuis berhadiah bintang. Setiap bacaan punya rekaman suara contoh, dilengkapi panduan guru. Tampilan cerah berwarna oranye dan biru ala buku anak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Scheherazade+New:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#e8590c,#7a2e08);--blue:#1f7ae0;--sun:#ffd23f;--coral:#d6336c;--bg:light-dark(#fffaf0,#1c130c);--card:light-dark(#ffffff,#2b1d12);--ink:light-dark(#2a1a0e,#fff3e8);--soft:light-dark(#6e5a48,#cdb8a4);--line:light-dark(#eadcc6,#4a3422)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:"Scheherazade New","Amiri","Traditional Arabic",serif;direction:rtl}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px;min-height:44px}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+h2{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sky);color:#fff;padding:18px 0 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:clamp(28px,6vw,46px);line-height:1.05;font-weight:800}
+header p{margin:2px 0 0;opacity:.92}
+.stars{background:var(--sun);color:#3a2a00;font-weight:800;font-size:22px;padding:6px 16px;border-radius:999px;white-space:nowrap}
+nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 0}
+.navbar{position:sticky;top:0;z-index:20;background:var(--sky,var(--main))}
+nav button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:1}
+nav button:hover{background:rgba(255,255,255,.32)}
+nav button:active{transform:translateY(1px)}
+button{touch-action:manipulation}
+nav button{flex:none;background:rgba(255,255,255,.2);color:#fff;font-weight:700;padding:8px 18px;border-radius:18px 18px 0 0}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+ <div class="wrap">
+ <style>.home{display:inline-flex;align-items:center;min-height:40px;margin-bottom:8px;padding:2px 14px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-weight:700;text-decoration:none}.home:hover{background:rgba(255,255,255,.32)}</style><a class="home" href="../index.html#belajar">← Beranda</a>
+  <div class="top">
+   <div><h1>Belajar Iqra' <b>Jilid 2</b></h1><p>Huruf bersambung berharakat fathah dan bacaan panjang · usia 3–7 tahun</p></div>
+   <div class="stars" aria-live="polite">⭐ <span id="starN">0</span></div>
+  </div>
+ </div>
+</header>
+<div class="navbar"><div class="wrap">
+  <nav role="tablist">
+   <button role="tab" data-v="sambung" aria-selected="true">Bentuk Sambung</button>
+   <button role="tab" data-v="panjang" aria-selected="false">Pendek & Panjang</button>
+   <button role="tab" data-v="kata" aria-selected="false">Baca Kata</button>
+   <button role="tab" data-v="tebak" aria-selected="false">Tebak</button>
+   <button role="tab" data-v="guru" aria-selected="false">Panduan Guru</button>
+  </nav>
+</div></div>
+
+<style>
+section{display:none;padding:24px 0 48px}section.on{display:block}
+.stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.big{background:var(--card);border:4px solid var(--sun);border-radius:32px;padding:16px;box-shadow:0 10px 0 var(--sun);text-align:center}
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;direction:rtl}
+.forms div{border-radius:20px;padding:4px 0 10px;background:light-dark(#fff4e6,#3a2615)}
+.forms .ar{font-size:clamp(64px,15vw,120px);line-height:1.5;display:block;color:var(--ink)}
+.forms small{font-size:15px;color:var(--soft);font-weight:700}
+.solo .ar{font-size:clamp(120px,28vw,200px);line-height:1.3}
+.lat{font-size:30px;font-weight:800;color:var(--coral);min-height:44px}
+.note{background:light-dark(#e7f1ff,#14284a);border-radius:16px;padding:8px 14px;margin:10px 0 0;font-size:16px}
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{background:var(--sky);color:#fff;font-weight:700;padding:8px 20px}
+.btn.y{background:var(--sun);color:#3a2a00}.btn.c{background:var(--coral)}.btn.b{background:var(--blue)}
+.btn.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px;direction:rtl}
+.grid button{background:var(--card);border:2px solid var(--line);color:var(--ink);font-size:36px;line-height:1.5;min-height:66px;position:relative}
+.grid button.cur{border-color:var(--sky);background:light-dark(#fff0e0,#4a2a12)}
+.grid button.done::after{content:"⭐";position:absolute;top:-6px;left:-4px;font-size:15px}
+.hint{color:var(--soft);font-size:15px;margin:8px 0}
+</style>
+<section id="sambung" class="on">
+ <div class="wrap stage">
+  <div class="big">
+   <div id="fBox"></div>
+   <div class="lat" id="fLat">ba</div>
+   <div class="ctl">
+    <button class="btn g" id="fPrev">▶ Sebelum</button>
+    <button class="btn y" id="fSay">🔊 Dengar</button>
+    <button class="btn c" id="fOk">⭐ Sudah kenal</button>
+    <button class="btn g" id="fNext">Berikut ◀</button>
+   </div>
+  </div>
+  <div>
+   <h2>Huruf yang sama, bentuknya berubah</h2>
+   <p class="hint">Saat bersambung, huruf bisa berada di awal, tengah, atau akhir. Bunyinya tetap sama. Tunjukkan bahwa “kepala” huruf dan titiknya tidak berubah.</p>
+   <div class="grid" id="fGrid"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;direction:rtl}
+.pair button{background:var(--card);border:4px solid var(--line);color:var(--ink);border-radius:28px;padding:6px 6px 14px;transition:transform .15s}
+.pair button:active{transform:scale(.97)}
+.pair .ar{font-size:clamp(80px,20vw,150px);line-height:1.45;display:block}
+.pair b{display:block;font-size:22px;color:var(--coral)}
+.beats{display:flex;gap:6px;justify-content:center;margin-top:4px}
+.beats i{width:18px;height:18px;border-radius:50%;background:var(--sun);display:block}
+.pair button.on{border-color:var(--sun);background:light-dark(#fff8d6,#3d3110)}
+</style>
+<section id="panjang">
+ <div class="wrap">
+  <h2>Pendek satu ketukan, panjang dua ketukan</h2>
+  <p class="hint">Fathah yang diikuti alif dibaca panjang. Ketuk kedua kartu bergantian dan ajak anak mengetuk meja: satu kali untuk yang pendek, dua kali untuk yang panjang.</p>
+  <div class="pair" id="pPair"></div>
+  <div class="ctl">
+   <button class="btn g" id="pPrev">▶ Sebelum</button>
+   <button class="btn c" id="pOk">⭐ Bisa membedakan</button>
+   <button class="btn g" id="pNext">Berikut ◀</button>
+  </div>
+  <div class="grid" id="pGrid" style="margin-top:20px"></div>
+ </div>
+</section>
+
+<style>
+.word{background:var(--card);border:4px solid var(--blue);border-radius:32px;box-shadow:0 10px 0 var(--blue);text-align:center;padding:10px 12px 18px;margin-top:16px}
+.word .ar{font-size:clamp(90px,22vw,170px);line-height:1.5;display:block}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;direction:rtl;margin-top:18px}
+.wl button{background:var(--card);border:2px solid var(--line);color:var(--ink);font-size:38px;line-height:1.5;position:relative}
+.wl button.cur{border-color:var(--blue)}
+.wl button.done::after{content:"⭐";position:absolute;top:-6px;left:-4px;font-size:15px}
+.opts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:12px}
+</style>
+<section id="kata">
+ <div class="wrap">
+  <h2>Baca kata bersambung</h2>
+  <p class="hint">19 kata pilihan dengan rekaman bacaan utuh. Anak membaca dari kanan ke kiri tanpa mengeja. Kalau tersendat, ketuk “per suku kata” lalu ulangi bacaan utuhnya.</p>
+  <div class="word">
+   <span class="ar" id="wAr"></span>
+   <div class="lat" id="wLat"></div>
+   <div class="ctl">
+    <button class="btn y" id="wSay">🔊 Dengar utuh</button>
+    <button class="btn b" id="wSyl">🔊 Per suku kata</button>
+    <button class="btn c" id="wOk">⭐ Lancar!</button>
+    <button class="btn" id="wNext">Berikut ◀</button>
+   </div>
+  </div>
+  <div class="wl" id="wList"></div>
+ </div>
+</section>
+
+<style>
+.q{text-align:center}
+.qlat{font-size:clamp(44px,11vw,72px);font-weight:800;color:var(--coral);line-height:1.1;min-height:60px}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:720px;margin:20px auto;direction:rtl}
+.qopts button{background:var(--card);border:4px solid var(--line);color:var(--ink);font-size:clamp(56px,13vw,96px);line-height:1.5;border-radius:28px}
+.qopts button.ok{border-color:#1fa463;background:light-dark(#e3f8ec,#163d2b)}
+.qopts button.no{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.msg{font-size:28px;font-weight:800;min-height:44px}
+@keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.3);opacity:1}100%{transform:scale(1);opacity:0}}
+.burst{position:fixed;left:50%;top:40%;font-size:120px;pointer-events:none;animation:pop 1s forwards;translate:-50% -50%}
+</style>
+<section id="tebak">
+ <div class="wrap q">
+  <h2 id="qTitle">Dengarkan, lalu pilih</h2>
+  <p class="hint" id="qHint"></p>
+  <div class="qlat" id="qLat"></div>
+  <div class="ctl"><button class="btn y" id="qSay">🔊 Dengar lagi</button></div>
+  <div class="qopts ar" id="qOpts"></div>
+  <div class="msg" id="qMsg" aria-live="polite"></div>
+ </div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px 20px}
+.box h3{margin:0 0 6px;font-size:22px;color:var(--sky)}
+:root[data-theme=dark] .box h3{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .box h3{color:var(--sun)}}
+.box ul{margin:0;padding-inline-start:20px}.box li{margin:4px 0}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center}
+.step b{background:var(--sun);color:#3a2a00;border-radius:12px;text-align:center;padding:4px 0}
+</style>
+<section id="guru">
+ <div class="wrap">
+  <h2>Panduan guru Jilid 2</h2>
+  <p>Mulai Jilid 2 hanya jika anak sudah lancar membaca semua huruf Jilid 1 tanpa bantuan. Ada dua hal baru di jilid ini: <b>huruf bersambung</b> dan <b>bacaan panjang</b> (fathah diikuti alif, dibaca dua ketukan).</p>
+  <div class="cols">
+   <div class="box">
+    <h3>Alur satu sesi (±15 menit)</h3>
+    <div class="steps">
+     <div class="step"><b>2 mnt</b><span>Doa belajar, lalu ulang 5 huruf Jilid 1 secara acak.</span></div>
+     <div class="step"><b>4 mnt</b><span><i>Bentuk Sambung</i>: 2 huruf baru. Anak menunjuk bentuk awal, tengah, dan akhir.</span></div>
+     <div class="step"><b>3 mnt</b><span><i>Pendek & Panjang</i>: ketuk meja satu kali dan dua kali.</span></div>
+     <div class="step"><b>4 mnt</b><span><i>Baca Kata</i>: 3–5 kata, ditutup bacaan utuh tanpa jeda.</span></div>
+     <div class="step"><b>2 mnt</b><span><i>Tebak</i> sebagai permainan penutup, lalu hamdalah.</span></div>
+    </div>
+   </div>
+   <div class="box">
+    <h3>Kesalahan yang sering muncul</h3>
+    <ul>
+     <li><b>Fathah ikut dipanjangkan</b> (كَتَبَ terbaca “kaataba”). Ketuk meja satu kali per suku kata.</li>
+     <li><b>Mad terlalu pendek</b> (قَالَ terbaca “qola”). Tahan dua ketukan, jangan lebih.</li>
+     <li><b>Bingung bentuk tengah</b>, misalnya ـبَـ ـتَـ ـثَـ ـنَـ ـيَـ yang bentuknya sama. Bedakan dari jumlah dan letak titiknya.</li>
+     <li>Huruf <b>ا د ذ ر ز و</b> tidak bisa menyambung ke huruf sesudahnya, jadi tampak terputus di tengah kata.</li>
+    </ul>
+   </div>
+   <div class="box">
+    <h3>Menyesuaikan dengan usia</h3>
+    <ul>
+     <li><b>3–4 tahun:</b> fokus pada Pendek & Panjang serta kata 2 suku kata. Bentuk sambung cukup dikenalkan lewat permainan tunjuk.</li>
+     <li><b>5–6 tahun:</b> kata 3 suku kata, Tebak mode dengar.</li>
+     <li><b>7 tahun:</b> semua kata pilihan dibaca sendiri, suara diputar hanya untuk mengecek.</li>
+    </ul>
+   </div>
+   <div class="box">
+    <h3>Catatan</h3>
+    <ul>
+     <li>Suara 🔊 adalah rekaman contoh. Tetap simak makhraj dan panjang-pendeknya secara langsung.</li>
+     <li>Tombol “Per suku kata” hanya untuk membantu saat anak tersendat. Tujuan akhirnya tetap membaca utuh.</li>
+     <li>Tulisan latin hanya pegangan guru. Untuk anak, cukup lihat huruf Arabnya.</li>
+     <li>Tetap gunakan buku Iqra' cetak sebagai pegangan utama.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="ctl" style="margin-top:22px"><button class="btn g" id="reset">Hapus semua bintang</button></div>
+ </div>
+</section>
+
+<link rel="stylesheet" href="../kartu.css">
+<script src="../common.js"></script>
+<script>
+{
+/* [huruf berharakat, latin pendek, latin panjang, bisa menyambung ke kiri?] */
+const L=[["أَ","a","aa",0],["بَ","ba","baa",1],["تَ","ta","taa",1],["ثَ","tsa","tsaa",1],["جَ","ja","jaa",1],["حَ","ha","haa",1],["خَ","kho","khoo",1],["دَ","da","daa",0],["ذَ","dza","dzaa",0],["رَ","ro","roo",0],["زَ","za","zaa",0],["سَ","sa","saa",1],["شَ","sya","syaa",1],["صَ","sho","shoo",1],["ضَ","dho","dhoo",1],["طَ","tho","thoo",1],["ظَ","zho","zhoo",1],["عَ","'a","'aa",1],["غَ","gho","ghoo",1],["فَ","fa","faa",1],["قَ","qo","qoo",1],["كَ","ka","kaa",1],["لَ","la","laa",1],["مَ","ma","maa",1],["نَ","na","naa",1],["وَ","wa","waa",0],["هَ","ha","haa",1],["يَ","ya","yaa",1]];
+const LONG=i=>i===0?"آ":L[i][0]+"ا";
+const W=[["كَتَبَ","kataba"],["جَلَسَ","jalasa"],["ذَهَبَ","dzahaba"],["فَتَحَ","fataha"],["خَلَقَ","kholaqo"],["أَمَرَ","amaro"],["نَصَرَ","nashoro"],["صَبَرَ","shobaro"],["دَخَلَ","dakhola"],["وَجَدَ","wajada"],["سَأَلَ","sa-ala"],["قَالَ","qoola"],["كَانَ","kaana"],["نَامَ","naama"],["جَاءَ","jaa-a"],["سَارَ","saaro"],["صَامَ","shooma"],["قَامَ","qooma"],["زَادَ","zaada"]];
+/* suku kata tiap kata: [indeks huruf, panjang?] untuk tombol per suku kata */
+const WS=[[[21,0],[2,0],[1,0]],[[4,0],[22,0],[11,0]],[[8,0],[26,0],[1,0]],[[19,0],[2,0],[5,0]],[[6,0],[22,0],[20,0]],[[0,0],[23,0],[9,0]],[[24,0],[13,0],[9,0]],[[13,0],[1,0],[9,0]],[[7,0],[6,0],[22,0]],[[25,0],[4,0],[7,0]],[[11,0],[0,0],[22,0]],[[20,1],[22,0]],[[21,1],[24,0]],[[24,1],[23,0]],[[4,1],[0,0]],[[11,1],[9,0]],[[13,1],[23,0]],[[20,1],[23,0]],[[10,1],[7,0]]];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const KEY=window.IQ?IQ.key("iqra2-v1"):"iqra2-v1";
+let st={f:[],p:[],w:[],stars:0,fc:1,pc:1,wc:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const rnd=n=>Math.floor(Math.random()*n);
+const mark=(arr,i)=>{if(!arr.includes(i))arr.push(i)};
+
+/* audio */
+const mk=src=>{const a=new Audio(src);a.preload="none";return a};
+const S=L.map((_,i)=>mk("audio/s"+pad(i)+".mp3")),M=L.map((_,i)=>mk("audio/m"+pad(i)+".mp3?v=2")),WA=W.map((_,i)=>mk("audio/w"+pad(i)+".mp3"));
+let cur=null,seqT=0;
+function play(a){clearTimeout(seqT);try{if(cur){cur.pause();cur.currentTime=0}cur=a;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function seq(list){let k=0;const next=()=>{if(k>=list.length)return;const a=list[k++];play(a);const go=()=>{a.removeEventListener("ended",go);seqT=setTimeout(next,250)};a.addEventListener("ended",go)};next()}
+
+/* tabs */
+const tabs=[...document.querySelectorAll("nav button")];
+function show(v){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===v));if(v==="tebak"&&!q)newQ()}
+tabs.forEach(b=>b.onclick=()=>{try{const nb=document.querySelector(".navbar");if(nb.getBoundingClientRect().top<=0)window.scrollTo({top:nb.offsetTop,behavior:"smooth"})}catch(e){}show(b.dataset.v);try{history.replaceState(null,"","#"+b.dataset.v)}catch(e){}});
+
+function star(){st.stars++;$("starN").textContent=st.stars;save();if(window.IQ)IQ.act("j2","Jilid 2 · huruf sambung & mad","jilid2/index.html");const s=document.createElement("div");s.className="burst";s.textContent="⭐";document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}
+$("starN").textContent=st.stars;
+
+/* bentuk sambung */
+const T="ـ";
+function rF(){const i=st.fc,[h,lat,,j]=L[i];
+$("fBox").innerHTML=j?`<div class="forms"><div><span class="ar">${h+T}</span><small>awal</small></div><div><span class="ar">${T+h+T}</span><small>tengah</small></div><div><span class="ar">${T+h}</span><small>akhir</small></div></div>`
+:`<div class="forms" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span class="ar">${h}</span><small>sendiri / awal</small></div><div><span class="ar">${T+h}</span><small>akhir</small></div></div><p class="note">Huruf ini <b>tidak menyambung</b> ke huruf sesudahnya.</p>`;
+$("fLat").textContent=lat;
+$("fGrid").innerHTML=L.map((x,k)=>`<button class="ar${k===i?" cur":""}${st.f.includes(k)?" done":""}" data-i="${k}" aria-label="${x[1]}">${x[0]}</button>`).join("")}
+$("fGrid").onclick=e=>{const b=e.target.closest("button");if(b){st.fc=+b.dataset.i;save();rF()}};
+$("fNext").onclick=()=>{st.fc=(st.fc+1)%L.length;save();rF()};
+$("fPrev").onclick=()=>{st.fc=(st.fc+L.length-1)%L.length;save();rF()};
+$("fSay").onclick=()=>play(S[st.fc]);
+$("fOk").onclick=()=>{mark(st.f,st.fc);star();rF()};
+rF();
+
+/* pendek & panjang */
+function rP(){const i=st.pc;
+$("pPair").innerHTML=`<button data-t="s"><span class="ar">${L[i][0]}</span><b>${L[i][1]}</b><span class="beats"><i></i></span></button><button data-t="m"><span class="ar">${LONG(i)}</span><b>${L[i][2]}</b><span class="beats"><i></i><i></i></span></button>`;
+$("pGrid").innerHTML=L.map((x,k)=>`<button class="ar${k===i?" cur":""}${st.p.includes(k)?" done":""}" data-i="${k}" aria-label="${x[1]}">${x[0]}</button>`).join("")}
+$("pPair").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("pPair").children].forEach(x=>x.classList.toggle("on",x===b));play(b.dataset.t==="s"?S[st.pc]:M[st.pc])};
+$("pGrid").onclick=e=>{const b=e.target.closest("button");if(b){st.pc=+b.dataset.i;save();rP()}};
+$("pNext").onclick=()=>{st.pc=(st.pc+1)%L.length;save();rP()};
+$("pPrev").onclick=()=>{st.pc=(st.pc+L.length-1)%L.length;save();rP()};
+$("pOk").onclick=()=>{mark(st.p,st.pc);star();rP()};
+rP();
+
+/* baca kata */
+function rW(){const i=st.wc;$("wAr").textContent=W[i][0];$("wLat").textContent=W[i][1];
+$("wList").innerHTML=W.map((x,k)=>`<button class="ar${k===i?" cur":""}${st.w.includes(k)?" done":""}" data-i="${k}" aria-label="${x[1]}">${x[0]}</button>`).join("")}
+$("wList").onclick=e=>{const b=e.target.closest("button");if(b){st.wc=+b.dataset.i;save();rW()}};
+$("wSay").onclick=()=>play(WA[st.wc]);
+$("wSyl").onclick=()=>seq(WS[st.wc].map(([i,m])=>m?M[i]:S[i]));
+$("wNext").onclick=()=>{st.wc=(st.wc+1)%W.length;save();rW()};
+$("wOk").onclick=()=>{mark(st.w,st.wc);star();$("wNext").click()};
+rW();
+
+/* tebak: dua jenis soal bergantian */
+let q=null,lock=false,qn=0;
+function newQ(){lock=false;$("qMsg").textContent="";qn++;
+if(qn%2){const i=1+rnd(L.length-1),m=Math.random()<.5;q={a:m?"m":"s",snd:m?M[i]:S[i]};
+$("qTitle").textContent="Pendek atau panjang?";$("qHint").textContent="Dengarkan bacaannya, lalu ketuk tulisan yang sesuai.";$("qLat").textContent="";
+$("qOpts").innerHTML=`<button data-k="s">${L[i][0]}</button><button data-k="m">${LONG(i)}</button>`;setTimeout(()=>play(q.snd),300)}
+else{const pool=st.w.length>=3?st.w:W.map((_,k)=>k),a=pool[rnd(pool.length)],o=[a];while(o.length<3){const k=rnd(W.length);if(!o.includes(k))o.push(k)}o.sort(()=>Math.random()-.5);
+q={a:String(a),snd:WA[a]};$("qTitle").textContent="Mana kata ini?";$("qHint").textContent="Dengarkan atau bacakan kata ini, lalu minta anak menunjuk tulisannya.";$("qLat").textContent=W[a][1];
+$("qOpts").innerHTML=o.map(k=>`<button data-k="${k}">${W[k][0]}</button>`).join("");setTimeout(()=>play(q.snd),300)}}
+$("qOpts").onclick=e=>{const b=e.target.closest("button");if(!b||lock)return;
+if(b.dataset.k===q.a){lock=true;b.classList.add("ok");$("qMsg").textContent="MasyaAllah, benar! 🎉";star();setTimeout(newQ,1400)}
+else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("qMsg").textContent="Hampir! Dengarkan lagi ya 😊"}};
+$("qSay").onclick=()=>{if(q)play(q.snd)};
+
+$("reset").onclick=()=>{if($("reset").dataset.c){st.f=[];st.p=[];st.w=[];st.stars=0;save();$("starN").textContent=0;rF();rP();rW();$("reset").textContent="Bintang sudah dihapus";delete $("reset").dataset.c}else{$("reset").dataset.c=1;$("reset").textContent="Yakin? Ketuk sekali lagi"}};
+
+document.addEventListener("keydown",e=>{const on=document.querySelector("section.on").id;const m={sambung:["fNext","fPrev"],panjang:["pNext","pPrev"]}[on];if(!m)return;if(e.key==="ArrowLeft")$(m[0]).click();if(e.key==="ArrowRight")$(m[1]).click()});
+const h=location.hash.slice(1);if(["sambung","panjang","kata","tebak","guru"].includes(h))show(h);
+}
+</script>
+</body>
+</html>

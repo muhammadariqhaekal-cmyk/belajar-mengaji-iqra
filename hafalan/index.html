@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hafalan Anak</title>
+<meta name="claude:search" content="Catatan hafalan surat pendek anak: status belum, sedang dihafal, atau sudah hafal untuk Al-Fatihah dan Juz 'Amma, jadwal muraja'ah harian dari surat yang sudah hafal, serta ringkasan hafalan doa harian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common.css">
+<style>
+@font-face{font-family:"Scheherazade New";font-weight:400;font-display:swap;src:url(../fonts/sch-400.woff2) format("woff2")}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sum div{border-radius:22px;padding:12px;color:#fff;text-align:center}
+.sum b{display:block;font-size:30px;line-height:1.1}
+.mur{margin-top:14px}
+.mur h2,.all h2{margin:0;font-size:20px}
+.mur .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mur a{text-decoration:none}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 8px}
+.flt button{padding:2px 14px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rows{display:grid;gap:8px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 12px}
+.rw a{text-decoration:none}
+.rw b{display:block}
+.rw small{color:var(--soft)}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{border-radius:0;padding:0 10px;font-size:13px;font-weight:700;background:var(--bg);min-height:40px}
+.seg button[aria-pressed=true][data-v="0"]{background:#adb5bd;color:#fff}
+.seg button[aria-pressed=true][data-v="1"]{background:#f08c00;color:#fff}
+.seg button[aria-pressed=true][data-v="2"]{background:#2f9e44;color:#fff}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="bar"><a class="back" href="../index.html#belajar" aria-label="Kembali ke beranda">‹</a><div><h1>Hafalan</h1><p>Catatan hafalan surat dan doa</p></div></div>
+ <div class="sum">
+  <div style="background:#2f9e44"><b id="nH">0</b>surat hafal</div>
+  <div style="background:#f08c00"><b id="nS">0</b>sedang dihafal</div>
+  <div style="background:#3f9b4a"><b id="nD">0</b><a href="../doa/index.html" style="color:#fff">doa hafal</a></div>
+ </div>
+ <section class="card mur">
+  <h2>Muraja'ah hari ini</h2>
+  <p class="soft" style="margin:2px 0 0;font-size:15px" id="murHint"></p>
+  <div class="chips" id="mur"></div>
+ </section>
+ <section class="all">
+  <div class="flt" id="flt"><button data-f="all" aria-pressed="true">Semua</button><button data-f="1" aria-pressed="false">Sedang</button><button data-f="2" aria-pressed="false">Hafal</button><button data-f="0" aria-pressed="false">Belum</button></div>
+  <div class="rows" id="rows"><p class="soft">Memuat…</p></div>
+ </section>
+</div>
+<script src="../common.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const K=IQ.key("iq-hafal");let h=IQ.LS.get(K,{s:{},d:{}});if(!h.s)h.s={};if(!h.d)h.d={};
+let J=[],f="all";
+function r(){
+ const hv=J.filter(s=>h.s[s.n]===2);
+ $("nH").textContent=hv.length;$("nS").textContent=J.filter(s=>h.s[s.n]===1).length;$("nD").textContent=Object.values(h.d).filter(v=>v===2).length;
+ /* 3 surat untuk diulang, berganti setiap hari */
+ const seed=+IQ.today().replace(/-/g,"");const pick=hv.map((s,i)=>[((seed*31+s.n*97)%1009),s]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
+ $("murHint").textContent=pick.length?"Ulangi surat-surat ini hari ini supaya hafalan tetap kuat.":"Tandai surat yang sudah hafal, nanti muncul jadwal pengulangannya di sini.";
+ $("mur").innerHTML=pick.map(s=>`<a class="chip" href="../juzamma/index.html#s${s.n}">📖 ${esc(s.lat)}</a>`).join("");
+ const L=[J[0],...J.slice(1).reverse()].filter(s=>f==="all"||String(h.s[s.n]||0)===f);
+ $("rows").innerHTML=L.map(s=>{const v=h.s[s.n]||0;return`<div class="rw"><a href="../juzamma/index.html#s${s.n}"><b>${s.n}. ${esc(s.lat)}</b><small>${s.v.length} ayat · ${esc(s.arti)}</small></a>
+ <div class="seg" data-n="${s.n}">${[[0,"Belum"],[1,"Sedang"],[2,"Hafal"]].map(([k,t])=>`<button data-v="${k}" aria-pressed="${v===k}">${t}</button>`).join("")}</div></div>`}).join("")||`<p class="soft">Belum ada surat di kelompok ini.</p>`}
+$("rows").onclick=e=>{const b=e.target.closest(".seg button");if(!b)return;const n=b.parentNode.dataset.n,v=+b.dataset.v;h.s[n]=v;IQ.LS.set(K,h);
+ if(v===2){const s=J.find(x=>x.n==n);IQ.act("hafal","Hafal "+(s?s.lat:""),"hafalan/index.html");const st=document.createElement("div");st.className="burst";st.textContent="⭐";document.body.appendChild(st);setTimeout(()=>st.remove(),1000)}r()};
+$("flt").onclick=e=>{const b=e.target.closest("button");if(!b)return;f=b.dataset.f;[...$("flt").children].forEach(x=>x.setAttribute("aria-pressed",x===b));r()};
+IQ.seen("hafal","Catatan hafalan","hafalan/index.html");
+fetch("../data/juzamma.json").then(x=>x.json()).then(d=>{J=d;r()}).catch(()=>{$("rows").innerHTML=`<p class="soft">Daftar surat belum bisa dimuat. Muat ulang halaman.</p>`});
+}
+</script>
+</body>
+</html>

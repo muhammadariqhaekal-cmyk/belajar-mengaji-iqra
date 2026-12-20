@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juz 'Amma</title>
+<meta name="claude:search" content="Baca Juz 'Amma dan Al-Fatihah untuk anak: daftar 38 surat pendek, teks Arab per ayat dengan nomor, terjemahan bahasa Indonesia yang bisa disembunyikan, ukuran huruf yang bisa diatur, dan tanda sedang dihafal atau sudah hafal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common.css">
+<style>
+@font-face{font-family:"Scheherazade New";font-weight:400;font-display:swap;src:url(../fonts/sch-400.woff2) format("woff2")}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.tools input{flex:1 1 180px;font-size:16px;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
+.sl{display:grid;gap:8px}
+.sl a{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:8px 14px}
+.sl .n{width:46px;height:46px;border-radius:14px;background:#fbe9c6;color:#9a5b00;display:grid;place-items:center;font-weight:800}
+.sl b{display:block;font-size:18px;line-height:1.15}
+.sl small{color:var(--soft)}
+.sl .ar{font-size:28px;line-height:1.3;color:#9a5b00}
+.sl .tag{font-size:12px;font-weight:800;color:#2f9e44;display:block;text-align:end;font-family:"Baloo 2",sans-serif;direction:ltr}
+.rd .head{background:#d9961c;color:#fff;border-radius:26px;padding:16px;text-align:center}
+.rd .head .ar{font-size:44px;line-height:1.4;display:block}
+.rd .head p{margin:0;opacity:.95}
+.bism{text-align:center;font-size:32px;line-height:2;margin:14px 0 4px}
+.ay{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 16px;margin-top:10px}
+.ay .ar{font-size:calc(var(--fs,32px));line-height:2.1;text-align:right}
+.ay .ar span{font-size:.8em;color:#b5791a;white-space:nowrap}
+.ay p.tr{margin:4px 0 2px;color:var(--soft);font-size:16px}
+.hide-tr .tr{display:none}
+.ctl{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:2px solid var(--line);margin-top:14px}
+.ctl .btn{padding:6px 14px;font-size:15px}
+.ctl .btn[data-v][aria-pressed=false]{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.ctl .btn[aria-pressed=true]{background:#2f9e44}
+.ctl .btn.s1[aria-pressed=true]{background:#f08c00}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="bar"><a class="back" id="back" href="../index.html#belajar" aria-label="Kembali">‹</a><div><h1 id="ttl">Juz 'Amma</h1><p id="sub">Al-Fatihah dan surat-surat juz 30</p></div></div>
+ <div id="list">
+  <div class="tools"><input id="q" type="search" placeholder="Cari surat, misalnya: Al-Ikhlas" aria-label="Cari surat"><button class="btn g" id="ord">Urutan: An-Nas dulu</button></div>
+  <div class="sl" id="sl"><p class="soft">Memuat daftar surat…</p></div>
+ </div>
+ <div class="rd" id="rd" hidden></div>
+ <p class="soft" style="font-size:13px;margin-top:18px">Teks Al-Qur'an (rasm Utsmani) dan terjemahan dari paket data quran-json (CC BY 4.0, bersumber dari The Noble Qur'an Encyclopedia). Tetap cocokkan dengan mushaf pegangan.</p>
+</div>
+<script src="../common.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const K=IQ.key("iq-hafal");let h=IQ.LS.get(K,{s:{},d:{}});if(!h.s)h.s={};
+let J=[],rev=IQ.LS.get("iq-juz-ord",true),fs=IQ.LS.get("iq-juz-fs",32),tr=IQ.LS.get("iq-juz-tr",true);
+function list(){const q=$("q").value.trim().toLowerCase();let L=J.slice(1);if(rev)L.reverse();L=[J[0],...L];
+ $("ord").textContent=rev?"Urutan: An-Nas dulu":"Urutan: An-Naba dulu";
+ $("sl").innerHTML=L.filter(s=>!q||(s.lat+" "+s.arti+" "+s.n).toLowerCase().includes(q)).map(s=>{const v=h.s[s.n]||0;
+  return`<a href="#s${s.n}"><span class="n">${s.n}</span><span><b>${esc(s.lat)}</b><small>${esc(s.arti)} · ${s.v.length} ayat</small></span><span><span class="ar">${esc(s.ar)}</span>${v?`<span class="tag" style="${v===1?"color:#f08c00":""}">${v===2?"✓ Hafal":"Sedang"}</span>`:""}</span></a>`}).join("")||`<p class="soft">Surat tidak ditemukan.</p>`}
+function read(n){const s=J.find(x=>x.n===n);if(!s){route();return}
+ $("list").hidden=true;$("rd").hidden=false;$("ttl").textContent=s.lat;$("sub").textContent=s.arti+" · "+s.v.length+" ayat";$("back").href="#";
+ const v=h.s[s.n]||0;
+ $("rd").innerHTML=`<div class="head"><span class="ar">${esc(s.ar)}</span><p>Surat ke-${s.n} · ${s.v.length} ayat</p></div>
+ ${s.n!==1?`<p class="bism ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>`:""}
+ <div id="ays" class="${tr?"":"hide-tr"}" style="--fs:${fs}px">${s.v.map((a,i)=>`<div class="ay"><p class="ar" style="margin:0">${esc(a[0])} <span>﴿${num(i+1)}﴾</span></p><p class="tr">${i+1}. ${esc(a[1])}</p></div>`).join("")}</div>
+ <div class="ctl"><button class="btn g" id="fm" aria-label="Perkecil huruf">A−</button><button class="btn g" id="fp" aria-label="Perbesar huruf">A+</button><button class="btn g" id="tt">${tr?"Sembunyikan arti":"Tampilkan arti"}</button>
+ <button class="btn s1" data-v="1" aria-pressed="${v===1}">Sedang dihafal</button><button class="btn" data-v="2" aria-pressed="${v===2}">✓ Sudah hafal</button></div>`;
+ $("fm").onclick=()=>{fs=Math.max(22,fs-4);IQ.LS.set("iq-juz-fs",fs);$("ays").style.setProperty("--fs",fs+"px")};
+ $("fp").onclick=()=>{fs=Math.min(56,fs+4);IQ.LS.set("iq-juz-fs",fs);$("ays").style.setProperty("--fs",fs+"px")};
+ $("tt").onclick=()=>{tr=!tr;IQ.LS.set("iq-juz-tr",tr);$("ays").classList.toggle("hide-tr",!tr);$("tt").textContent=tr?"Sembunyikan arti":"Tampilkan arti"};
+ $("rd").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const val=+b.dataset.v;h.s[s.n]=h.s[s.n]===val?0:val;IQ.LS.set(K,h);
+  $("rd").querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.v===h.s[s.n]));
+  if(h.s[s.n]===2){IQ.act("hafal","Hafal "+s.lat,"juzamma/index.html#s"+s.n);const st=document.createElement("div");st.className="burst";st.textContent="⭐";document.body.appendChild(st);setTimeout(()=>st.remove(),1000)}});
+ IQ.act("juz","Juz 'Amma · "+s.lat,"juzamma/index.html#s"+s.n);scrollTo(0,0)}
+function route(){const m=location.hash.match(/^#s(\d+)$/);if(m&&J.length)return read(+m[1]);
+ $("list").hidden=false;$("rd").hidden=true;$("ttl").textContent="Juz 'Amma";$("sub").textContent="Al-Fatihah dan surat-surat juz 30";$("back").href="../index.html#belajar";list()}
+$("q").oninput=list;$("ord").onclick=()=>{rev=!rev;IQ.LS.set("iq-juz-ord",rev);list()};
+window.addEventListener("hashchange",route);
+fetch("../data/juzamma.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{J=d;route()}).catch(()=>{$("sl").innerHTML=`<p class="soft">Daftar surat belum bisa dimuat. Periksa koneksi lalu muat ulang halaman.</p>`});
+}
+</script>
+</body>
+</html>

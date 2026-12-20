@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Games Hijaiyah</title>
+<meta name="claude:search" content="Permainan belajar huruf hijaiyah untuk anak: Pasangkan Huruf, kartu memori yang memasangkan huruf Arab dengan bacaan latinnya, dan Tebak Bunyi, mendengarkan bunyi huruf lalu memilih huruf yang benar dalam 10 soal dengan skor dan bintang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common.css">
+<style>
+@font-face{font-family:"Scheherazade New";font-weight:700;font-display:swap;src:url(../fonts/sch-700.woff2) format("woff2")}
+.pick{display:grid;gap:14px}
+.pick button{display:flex;align-items:center;gap:16px;text-align:start;border-radius:26px;padding:16px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.pick button i{flex:none;width:70px;height:70px;border-radius:20px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-style:normal;font-size:38px}
+.pick b{display:block;font-size:22px}
+.pick small{opacity:.92;font-size:15px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 12px;font-weight:800}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.mem{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mem button{aspect-ratio:1/1.05;border-radius:20px;background:#d6486e;color:#fff;font-size:30px;position:relative;box-shadow:0 5px 0 #a8304f;overflow:hidden}
+.mem button.up{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:none}
+.mem button.ok{background:#e3f4e8;color:#1b5e2b;border:3px solid #2f9e44;box-shadow:none}
+.mem button .ar{font-size:clamp(40px,12vw,56px);line-height:1}
+.mem button.up span,.mem button.ok span{display:block}
+.mem button:not(.up):not(.ok) span{display:none}
+.mem button:not(.up):not(.ok)::after{content:"?";font-size:34px;font-weight:800}
+.q{text-align:center}
+.q .big{margin:6px auto 14px;width:110px;height:110px;border-radius:50%;background:#5c6bc0;color:#fff;font-size:46px;display:grid;place-items:center;box-shadow:0 6px 0 #3f4a8a}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts button{height:110px;border-radius:24px;background:var(--card);border:3px solid var(--line);font-size:64px;line-height:1;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--ink)}
+.opts button.ok{background:#e3f4e8;border-color:#2f9e44}
+.opts button.no{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.msg{font-size:22px;font-weight:800;min-height:34px;text-align:center;margin-top:10px}
+.end{text-align:center;padding:24px 16px}
+.end b{font-size:46px;display:block}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="bar"><a class="back" id="back" href="../index.html#belajar" aria-label="Kembali">‹</a><div><h1 id="ttl">Mini Games</h1><p id="sub">Main sambil mengenal huruf</p></div></div>
+ <div id="home" class="pick">
+  <button id="gMem" style="background:#d6486e"><i class="ar">ب</i><span><b>Pasangkan Huruf</b><small>Cari pasangan huruf dan bacaannya</small><br><small id="bMem"></small></span></button>
+  <button id="gSnd" style="background:#5c6bc0"><i>🔊</i><span><b>Tebak Bunyi</b><small>Dengar bunyinya, pilih hurufnya</small><br><small id="bSnd"></small></span></button>
+ </div>
+ <div id="play" hidden></div>
+</div>
+<script src="../common.js"></script>
+<script>
+{
+const H=[["أَ","a"],["بَ","ba"],["تَ","ta"],["ثَ","tsa"],["جَ","ja"],["حَ","ha"],["خَ","kho"],["دَ","da"],["ذَ","dza"],["رَ","ro"],["زَ","za"],["سَ","sa"],["شَ","sya"],["صَ","sho"],["ضَ","dho"],["طَ","tho"],["ظَ","zho"],["عَ","'a"],["غَ","gho"],["فَ","fa"],["قَ","qo"],["كَ","ka"],["لَ","la"],["مَ","ma"],["نَ","na"],["وَ","wa"],["هَ","ha"],["يَ","ya"]];
+const $=id=>document.getElementById(id);
+const K=IQ.key("iq-game");let G=IQ.LS.get(K,{mem:0,snd:0});
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const burst=()=>{const s=document.createElement("div");s.className="burst";s.textContent="⭐";document.body.appendChild(s);setTimeout(()=>s.remove(),1000)};
+let au=null;const snd=i=>{try{if(au)au.pause();au=new Audio("../jilid1/audio/"+String(i).padStart(2,"0")+".mp3?v=2");au.play().catch(()=>{})}catch(e){}};
+function home(){$("home").hidden=false;$("play").hidden=true;$("ttl").textContent="Mini Games";$("sub").textContent="Main sambil mengenal huruf";$("back").href="../index.html#belajar";$("back").onclick=null;
+ $("bMem").textContent=G.mem?"Rekor: "+G.mem+" langkah":"";$("bSnd").textContent=G.snd?"Skor terbaik: "+G.snd+"/10":""}
+function start(t,s){$("home").hidden=true;$("play").hidden=false;$("ttl").textContent=t;$("sub").textContent=s;$("back").href="#";$("back").onclick=e=>{e.preventDefault();home()}}
+/* pilih huruf yang bunyi latinnya tidak sama (dua "ha" tidak diambil bersama) */
+function pickN(n){const used=new Set(),out=[];for(const i of shuf([...H.keys()])){if(used.has(H[i][1]))continue;used.add(H[i][1]);out.push(i);if(out.length===n)break}return out}
+
+/* ---- Pasangkan Huruf ---- */
+$("gMem").onclick=()=>{start("Pasangkan Huruf","Buka dua kartu: huruf dan bacaannya");
+ const ids=pickN(6),cards=shuf(ids.flatMap(i=>[{i,t:"ar"},{i,t:"lt"}]));let open=[],moves=0,got=0,lock=false;
+ $("play").innerHTML=`<div class="hud"><span>Langkah: <b id="mv">0</b></span><span>Pasangan: <b id="gt">0</b>/6</span></div><div class="mem" id="mem">${cards.map((c,k)=>`<button data-k="${k}" aria-label="Kartu ${k+1}"><span class="${c.t==="ar"?"ar":""}">${c.t==="ar"?H[c.i][0]:H[c.i][1]}</span></button>`).join("")}</div><div class="msg" id="msg"></div>`;
+ $("mem").onclick=e=>{const b=e.target.closest("button");if(!b||lock||b.classList.contains("up")||b.classList.contains("ok"))return;
+  const c=cards[+b.dataset.k];b.classList.add("up");if(c.t==="ar")snd(c.i);open.push(b);
+  if(open.length<2)return;moves++;$("mv").textContent=moves;const[a,d]=open.map(x=>cards[+x.dataset.k]);
+  if(a.i===d.i&&a.t!==d.t){open.forEach(x=>{x.classList.remove("up");x.classList.add("ok")});open=[];got++;$("gt").textContent=got;
+   if(got===6){IQ.act("game","Mini game · Pasangkan Huruf","games/index.html");if(!G.mem||moves<G.mem){G.mem=moves;IQ.LS.set(K,G)}burst();
+    setTimeout(()=>{$("play").innerHTML=`<div class="card end"><b>🎉</b><h2>MasyaAllah, semua pasangan ketemu!</h2><p>${moves} langkah${G.mem===moves?" · rekor baru!":""}</p><button class="btn" id="again">Main lagi</button> <button class="btn g" id="out">Pilih permainan</button></div>`;$("again").onclick=()=>$("gMem").onclick();$("out").onclick=home},700)}}
+  else{lock=true;setTimeout(()=>{open.forEach(x=>x.classList.remove("up"));open=[];lock=false},850)}};
+};
+
+/* ---- Tebak Bunyi ---- */
+$("gSnd").onclick=()=>{start("Tebak Bunyi","Dengarkan, lalu pilih huruf yang benar");
+ const qs=pickN(10);let n=0,score=0,miss=false,lock=false;
+ const ask=()=>{if(n>=10)return done();const a=qs[n],opts=shuf([a,...pickN(8).filter(i=>i!==a&&H[i][1]!==H[a][1]).slice(0,3)]);miss=false;lock=false;
+  $("play").innerHTML=`<div class="hud"><span>Soal <b>${n+1}</b>/10</span><span>Skor: <b>${score}</b></span></div><div class="q"><button class="big" id="say" aria-label="Putar bunyi">🔊</button></div><div class="opts" id="opts">${opts.map(i=>`<button class="ar" data-i="${i}">${H[i][0]}</button>`).join("")}</div><div class="msg" id="msg">Ketuk 🔊 untuk mendengar lagi</div>`;
+  $("say").onclick=()=>snd(a);setTimeout(()=>snd(a),300);
+  $("opts").onclick=e=>{const b=e.target.closest("button");if(!b||lock)return;
+   if(+b.dataset.i===a){lock=true;b.classList.add("ok");if(!miss)score++;$("msg").textContent=miss?"Nah, itu dia!":"MasyaAllah, benar!";n++;setTimeout(ask,900)}
+   else{miss=true;b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("msg").textContent="Coba dengarkan lagi ya 😊";snd(a)}}};
+ const done=()=>{IQ.act("game","Mini game · Tebak Bunyi","games/index.html");const best=score>G.snd;if(best){G.snd=score;IQ.LS.set(K,G)}if(score>=7)burst();
+  $("play").innerHTML=`<div class="card end"><b>${score>=9?"⭐⭐⭐":score>=7?"⭐⭐":"⭐"}</b><h2>Skor ${score}/10</h2><p>${best?"Skor terbaik baru!":"Terus berlatih ya!"}</p><button class="btn" id="again">Main lagi</button> <button class="btn g" id="out">Pilih permainan</button></div>`;
+  $("again").onclick=()=>$("gSnd").onclick();$("out").onclick=home};
+ ask()};
+IQ.seen("game","Mini games","games/index.html");
+home();
+}
+</script>
+</body>
+</html>

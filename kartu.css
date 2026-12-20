@@ -1,0 +1,70 @@
+/* Gaya "Desain Kartu Tegas" untuk halaman Jilid 1–4.
+   Dimuat di akhir <body> setiap jilid supaya menimpa gaya lama tanpa mengubah fungsinya. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+:root{color-scheme:light;--bg:#F1ECE4;--card:#F8F4ED;--paper:#F8F4ED;--band:#ECE4D8;--ink:#17140F;--soft:#6E665C;--line:#17140F;
+ --mustard:#E4B23E;--mustard-sh:#6E5319;--green:#0F936A;--green-sh:#0B4F39;--coral:#F2705F;--coral-sh:#7A2E24;--blue:#3290F0;--blue-sh:#12457A;--steel:#36628B;--steel-sh:#1B3550;
+}
+body{background:var(--bg)!important;color:var(--ink);font-family:Poppins,system-ui,sans-serif!important;font-size:15px}
+.ar{font-family:"Scheherazade New","Amiri",serif!important}
+h2{font-weight:400;font-size:clamp(22px,5vw,28px)}
+b,strong{font-weight:700}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue)!important;outline-offset:3px}
+
+/* header: krem polos + garis tipis, judul campuran */
+header{background:var(--bg)!important;color:var(--ink)!important;padding:14px 0 0!important}
+header h1{font-weight:300!important;font-size:clamp(22px,6vw,30px)!important;color:var(--ink)}
+header h1 b{font-weight:700}
+header p{color:var(--soft)!important;opacity:1!important;font-size:13px!important}
+header .home{background:var(--paper)!important;color:var(--ink)!important;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:12px!important;font-weight:500!important;font-size:14px}
+header .home:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.stars{background:var(--mustard)!important;color:var(--ink)!important;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--mustard-sh);font-weight:600!important;font-size:18px!important}
+
+/* tab: chip pil */
+.navbar{background:var(--bg)!important;border-bottom:1.5px solid var(--ink)}
+nav{gap:10px!important;padding:12px 4px 14px!important}
+nav button{background:var(--paper)!important;color:var(--ink)!important;border:1.5px solid var(--ink)!important;border-radius:999px!important;box-shadow:3px 3px 0 var(--ink);font-weight:500!important;font-size:14px;padding:6px 16px!important;min-height:38px}
+nav button[aria-selected=true]{background:var(--blue)!important;color:#fff!important;box-shadow:3px 3px 0 var(--blue-sh)}
+nav button:active{transform:translate(2px,2px)}
+
+/* kartu netral */
+.big,.box,.card,.info,.pick,.fig,.fact,.exi,.qbox,.word,.row{border:1.5px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important;background:var(--paper)!important}
+.fig{background:#fffdf8!important}
+.box h3{color:var(--ink)!important;font-weight:600}
+.forms div{background:var(--band)!important;border:1.5px solid var(--ink);border-radius:12px!important}
+.note,.try{border:1.5px solid var(--ink);border-radius:12px!important}
+.fact{box-shadow:3px 3px 0 var(--ink)!important}
+.exi{box-shadow:3px 3px 0 var(--ink)!important}
+
+/* kotak huruf: chip bergaris & berbayangan */
+.grid button,.wl button,.chips button,.sib button,.qopts button,.pair button,.row button,.rl button,.opts button{border:1.5px solid var(--ink)!important;border-radius:14px!important;box-shadow:3px 3px 0 var(--ink);background:var(--paper)!important;color:var(--ink)!important}
+.grid button.cur,.wl button.cur{background:var(--blue)!important;color:#fff!important;box-shadow:3px 3px 0 var(--blue-sh)}
+.grid button.done::after,.wl button.done::after{filter:drop-shadow(0 0 1px #000)}
+.qopts button.ok{background:var(--green)!important;color:#fff!important;box-shadow:3px 3px 0 var(--green-sh)}
+.pair button{box-shadow:5px 5px 0 var(--ink)}
+.pair button.on{background:var(--mustard)!important;box-shadow:5px 5px 0 var(--mustard-sh)}
+.row button{box-shadow:none;border:0!important;background:transparent!important}
+.row button.hl{background:var(--mustard)!important;border:1.5px solid var(--ink)!important;box-shadow:3px 3px 0 var(--mustard-sh)}
+.rl button{border-inline-start:1.5px solid var(--ink)!important;font-weight:500!important}
+.rl button::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);border:1px solid var(--ink);margin-inline-end:6px;vertical-align:0}
+.rl button[aria-pressed=true]{background:var(--c)!important;color:#fff!important;box-shadow:3px 3px 0 var(--ink)}
+.chips .sub{background:var(--band)!important;border-radius:16px!important}
+.grid button:active,.wl button:active,.chips button:active,.qopts button:active,.pair button:active,.rl button:active{transform:translate(2px,2px)}
+select{border:1.5px solid var(--ink)!important;box-shadow:3px 3px 0 var(--ink);border-radius:12px!important;background:var(--paper)!important}
+
+/* tombol */
+.btn{border:1.5px solid var(--ink)!important;border-radius:12px!important;font-weight:500!important;font-size:15px;background:var(--blue)!important;color:#fff!important;box-shadow:4px 4px 0 var(--blue-sh)!important;white-space:nowrap}
+.btn.y{background:var(--mustard)!important;color:var(--ink)!important;box-shadow:4px 4px 0 var(--mustard-sh)!important}
+.btn.c{background:var(--coral)!important;box-shadow:4px 4px 0 var(--coral-sh)!important}
+.btn.b{background:var(--steel)!important;box-shadow:4px 4px 0 var(--steel-sh)!important}
+.btn.g{background:var(--paper)!important;color:var(--ink)!important;box-shadow:4px 4px 0 var(--ink)!important}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)!important}
+.btn:disabled{opacity:.5}
+.play{border:1.5px solid var(--ink)!important;box-shadow:3px 3px 0 var(--ink)}
+.tag{border:1.5px solid var(--ink)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+#belajar .stage,#tebak .qbox{}
+.card .stage{border:1.5px dashed var(--ink)!important;border-radius:14px!important;background:#fffdf8!important}
+#kenal .big .ar{line-height:1.5!important;padding-top:6px}
