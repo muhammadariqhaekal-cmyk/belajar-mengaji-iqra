@@ -5,3 +5,5 @@ Aplikasi web belajar mengaji untuk anak 3–7 tahun: Hijaiyah, Huruf Sambung, Ma
 Situs: https://belajarngaji-iqra.netlify.app
 
 Teks Al-Qur'an dari paket `quran-json` (CC BY 4.0). Font Scheherazade New (SIL OFL).
+
+Setiap pembaruan tayang otomatis, dan pengguna mendapat pemberitahuan "Ada versi baru".
