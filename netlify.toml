@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+  command = "python3 tools/version.py"
+
+[[headers]]
+  for = "/version.json"
+  [headers.values]
+    Cache-Control = "no-store"

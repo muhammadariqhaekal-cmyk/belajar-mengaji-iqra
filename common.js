@@ -63,3 +63,35 @@
   };
   window.IQ=IQ;
 })();
+
+/* ===== Pemberitahuan versi baru ===== */
+(function(){
+  var me=document.currentScript, base=me&&me.src?new URL(".",me.src).href:"/";
+  var URLV=base+"version.json", cur=null, shown=false;
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function css(){if(document.getElementById("iqv-css"))return;var s=document.createElement("style");s.id="iqv-css";
+    s.textContent='.iqv{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;width:min(520px,calc(100% - 24px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;background:#F8F4ED;color:#17140F;border:1.5px solid #17140F;border-radius:16px;box-shadow:5px 5px 0 #17140F;font-family:Poppins,system-ui,sans-serif;animation:iqvIn .25s ease-out}'+
+    '.iqv .ic{flex:none;width:36px;height:36px;border-radius:50%;background:#E4B23E;border:1.5px solid #17140F;display:grid;place-items:center;font-size:18px}'+
+    '.iqv .tx{flex:1;min-width:0;font-size:14px;line-height:1.3}.iqv .tx b{font-weight:700}.iqv .tx small{display:block;color:#6E665C;font-size:12px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
+    '.iqv button{font:inherit;cursor:pointer;border:1.5px solid #17140F}.iqv .go{flex:none;background:#3290F0;color:#fff;font-size:14px;font-weight:500;padding:9px 14px;border-radius:11px;box-shadow:3px 3px 0 #12457A;white-space:nowrap;min-height:40px}'+
+    '.iqv .go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #12457A}.iqv .x{flex:none;background:transparent;border:0;font-size:20px;color:#6E665C;width:32px;height:40px}'+
+    '.iqv.ok{background:#0F936A;color:#fff;box-shadow:5px 5px 0 #0B4F39}.iqv.ok .tx small{color:#DDF3EA}'+
+    '@keyframes iqvIn{from{opacity:0;transform:translate(-50%,-14px)}}@media (prefers-reduced-motion:reduce){.iqv{animation:none}}';
+    document.head.appendChild(s)}
+  function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function bar(html,cls){css();var o=document.querySelector(".iqv");if(o)o.remove();var d=document.createElement("div");d.className="iqv "+(cls||"");d.setAttribute("role","status");d.innerHTML=html;document.body.appendChild(d);return d}
+  function get(){return fetch(URLV+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+  function offer(j){if(shown)return;shown=true;
+    var d=bar('<div class="ic">✨</div><div class="tx"><b>Ada versi baru</b>'+(j.catatan?'<small>'+esc(j.catatan)+'</small>':'')+'</div><button class="go">Perbarui</button><button class="x" aria-label="Nanti">×</button>');
+    d.querySelector(".go").onclick=function(){ls("iq-ver-note",j.catatan||"");location.reload()};
+    d.querySelector(".x").onclick=function(){d.remove();setTimeout(function(){shown=false},30*60*1000)}}
+  function check(){get().then(function(j){if(j&&j.v&&cur&&j.v!==cur)offer(j)})}
+  function start(){get().then(function(j){if(!j||!j.v)return;cur=j.v;var prev=ls("iq-ver");ls("iq-ver",j.v);
+    if(prev&&prev!==j.v){var n=ls("iq-ver-note")||j.catatan||"";ls("iq-ver-note","");
+      var d=bar('<div class="ic">✓</div><div class="tx"><b>Aplikasi sudah diperbarui</b>'+(n?'<small>'+esc(n)+'</small>':'')+'</div><button class="x" aria-label="Tutup" style="color:#fff">×</button>',"ok");
+      d.querySelector(".x").onclick=function(){d.remove()};setTimeout(function(){d.remove()},5000)}});
+    setInterval(check,5*60*1000);
+    document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check()});
+    addEventListener("online",check)}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
