@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini Games Hijaiyah</title>
-<meta name="claude:search" content="Permainan belajar huruf hijaiyah untuk anak: Pasangkan Huruf, kartu memori yang memasangkan huruf Arab dengan bacaan latinnya, dan Tebak Bunyi, mendengarkan bunyi huruf lalu memilih huruf yang benar dalam 10 soal dengan skor dan bintang.">
+<meta name="claude:search" content="Permainan belajar huruf hijaiyah untuk anak: Pasangkan Huruf, kartu memori yang memasangkan huruf Arab dengan bacaan latinnya, Tebak Bunyi, mendengarkan bunyi huruf lalu memilih huruf yang benar dalam 10 soal dengan skor dan bintang, dan Puzzle Huruf, menyusun kepingan gambar huruf hijaiyah (4 atau 9 keping) dengan cara digeser atau diketuk.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../common.css">
 <style>
 @font-face{font-family:"Scheherazade New";font-weight:700;font-display:swap;src:url(../fonts/sch-700.woff2) format("woff2")}
+[hidden]{display:none!important}
 .pick{display:grid;gap:14px}
 .pick button{display:flex;align-items:center;gap:16px;text-align:start;border-radius:26px;padding:16px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .pick button i{flex:none;width:70px;height:70px;border-radius:20px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-style:normal;font-size:38px}
@@ -35,6 +36,28 @@
 .msg{font-size:22px;font-weight:800;min-height:34px;text-align:center;margin-top:10px}
 .end{text-align:center;padding:24px 16px}
 .end b{font-size:46px;display:block}
+/* ---- Puzzle Huruf ---- */
+.lvl{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lvl button{border-radius:22px;padding:18px 12px;color:#fff;font-size:20px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.lvl button small{display:block;font-size:14px;font-weight:600;opacity:.9}
+.pz{--S:300px;--n:2;width:var(--S);margin:0 auto}
+.board{position:relative;width:var(--S);height:var(--S);border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;box-shadow:5px 5px 0 var(--ink);display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr)}
+.board .ghost{position:absolute;inset:0;background-size:100% 100%;opacity:.18;pointer-events:none}
+.slot{position:relative;outline:1px dashed rgba(23,20,15,.3);outline-offset:-1px}
+.slot:has(.pc){outline:none}
+.slot.hint{background:rgba(50,144,240,.18);outline:3px solid #3290F0;outline-offset:-3px}
+
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 6px;min-height:calc(var(--S) / var(--n) + 10px);width:min(100%,520px)}
+.pc{width:calc(var(--S) / var(--n));height:calc(var(--S) / var(--n));border-radius:10px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background-repeat:no-repeat;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;flex:none;position:relative;z-index:1}
+.pc.drag{z-index:50;cursor:grabbing;box-shadow:7px 7px 0 var(--ink);transition:none}
+.pc.back{transition:transform .25s ease-out}
+.pc.sel{outline:4px solid #3290F0;outline-offset:2px}
+.slot .pc{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;cursor:default;animation:snap .25s}
+@keyframes snap{50%{transform:scale(1.08)}}
+.pc.no{animation:shake .4s}
+.pzname{text-align:center;margin:16px 0 4px}
+.pzname b{font-size:28px}
+
 </style>
 </head>
 <body>
@@ -43,6 +66,7 @@
  <div id="home" class="pick">
   <button id="gMem" style="background:#d6486e"><i class="ar">ب</i><span><b>Pasangkan Huruf</b><small>Cari pasangan huruf dan bacaannya</small><br><small id="bMem"></small></span></button>
   <button id="gSnd" style="background:#5c6bc0"><i>🔊</i><span><b>Tebak Bunyi</b><small>Dengar bunyinya, pilih hurufnya</small><br><small id="bSnd"></small></span></button>
+  <button id="gPz" style="background:#e08a1e"><i>🧩</i><span><b>Puzzle Huruf</b><small>Susun kepingan sampai hurufnya utuh</small><br><small id="bPz"></small></span></button>
  </div>
  <div id="play" hidden></div>
 </div>
@@ -56,7 +80,7 @@ const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i
 const burst=()=>{const s=document.createElement("div");s.className="burst";s.textContent="⭐";document.body.appendChild(s);setTimeout(()=>s.remove(),1000)};
 let au=null;const snd=i=>{try{if(au)au.pause();au=new Audio("../jilid1/audio/"+String(i).padStart(2,"0")+".mp3?v=2");au.play().catch(()=>{})}catch(e){}};
 function home(){$("home").hidden=false;$("play").hidden=true;$("ttl").textContent="Mini Games";$("sub").textContent="Main sambil mengenal huruf";$("back").href="../index.html#belajar";$("back").onclick=null;
- $("bMem").textContent=G.mem?"Rekor: "+G.mem+" langkah":"";$("bSnd").textContent=G.snd?"Skor terbaik: "+G.snd+"/10":""}
+ $("bMem").textContent=G.mem?"Rekor: "+G.mem+" langkah":"";$("bSnd").textContent=G.snd?"Skor terbaik: "+G.snd+"/10":"";$("bPz").textContent=G.pz?G.pz+" puzzle selesai":""}
 function start(t,s){$("home").hidden=true;$("play").hidden=false;$("ttl").textContent=t;$("sub").textContent=s;$("back").href="#";$("back").onclick=e=>{e.preventDefault();home()}}
 /* pilih huruf yang bunyi latinnya tidak sama (dua "ha" tidak diambil bersama) */
 function pickN(n){const used=new Set(),out=[];for(const i of shuf([...H.keys()])){if(used.has(H[i][1]))continue;used.add(H[i][1]);out.push(i);if(out.length===n)break}return out}
@@ -87,6 +111,49 @@ $("gSnd").onclick=()=>{start("Tebak Bunyi","Dengarkan, lalu pilih huruf yang ben
   $("play").innerHTML=`<div class="card end"><b>${score>=9?"⭐⭐⭐":score>=7?"⭐⭐":"⭐"}</b><h2>Skor ${score}/10</h2><p>${best?"Skor terbaik baru!":"Terus berlatih ya!"}</p><button class="btn" id="again">Main lagi</button> <button class="btn g" id="out">Pilih permainan</button></div>`;
   $("again").onclick=()=>$("gSnd").onclick();$("out").onclick=home};
  ask()};
+
+/* ---- Puzzle Huruf ---- */
+const PZC=[["#E4B23E","#17140F"],["#0F936A","#fff"],["#F2705F","#fff"],["#3290F0","#fff"],["#36628B","#fff"]];
+function tile(i,k){const c=document.createElement("canvas"),W=600;c.width=c.height=W;const x=c.getContext("2d"),[bg,fg]=PZC[k%PZC.length];
+ x.fillStyle=bg;x.fillRect(0,0,W,W);
+ x.strokeStyle="rgba(255,255,255,.16)";x.lineWidth=6;for(let y=40;y<W;y+=70){x.beginPath();for(let t=0;t<=W;t+=20)x.lineTo(t,y+Math.sin(t/45)*12);x.stroke()}
+ x.fillStyle=fg==="#fff"?"rgba(255,255,255,.9)":"rgba(23,20,15,.75)";x.font="54px system-ui,sans-serif";x.textAlign="center";x.textBaseline="middle";
+ [["⭐",70,70],["🌙",W-70,70],["✨",70,W-70],["⭐",W-70,W-70]].forEach(([e,a,b])=>x.fillText(e,a,b));
+ x.direction="ltr";x.fillStyle=fg;x.font='700 400px "Scheherazade New",serif';x.textBaseline="alphabetic";
+ const m=x.measureText(H[i][0]),h=(m.actualBoundingBoxAscent||300)+(m.actualBoundingBoxDescent||60);
+ x.fillText(H[i][0],W/2,W/2+(m.actualBoundingBoxAscent||300)-h/2);
+ return c.toDataURL("image/png")}
+$("gPz").onclick=()=>{start("Puzzle Huruf","Pilih tingkat kesulitan");
+ $("play").innerHTML=`<div class="lvl"><button id="l2" style="background:#0F936A">Mudah<small>4 keping</small></button><button id="l3" style="background:#F2705F">Sedang<small>9 keping</small></button></div>`;
+ $("l2").onclick=()=>pzRun(2);$("l3").onclick=()=>pzRun(3)};
+async function pzRun(n){try{await document.fonts.load('700 100px "Scheherazade New"',"بَ")}catch(e){}
+ const qs=pickN(5);let r=0;
+ const S=Math.min(320,Math.floor((Math.min(innerWidth,560)-40)/n)*n);
+ const round=()=>{if(r>=qs.length)return end();const i=qs[r],img=tile(i,r),N=n*n;let placed=0,sel=null;
+  $("sub").textContent="Puzzle "+(r+1)+" dari "+qs.length+" · geser atau ketuk kepingan";
+  const order=shuf([...Array(N).keys()]);
+  $("play").innerHTML=`<div class="pz" style="--S:${S}px;--n:${n}"><div class="board" id="bd"><div class="ghost" style="background-image:url(${img})"></div>${[...Array(N).keys()].map(k=>`<div class="slot" data-k="${k}"></div>`).join("")}</div></div><div class="tray pz" id="tr" style="--S:${S}px;--n:${n};width:min(100%,520px)">${order.map(k=>`<div class="pc" data-k="${k}" role="button" aria-label="Kepingan ${k+1}" style="background-image:url(${img});background-size:${S}px ${S}px;background-position:${-(k%n)*S/n}px ${-Math.floor(k/n)*S/n}px"></div>`).join("")}</div><div class="msg" id="msg">Susun kepingan ke papan di atas</div>`;
+  const bd=$("bd"),slots=[...bd.querySelectorAll(".slot")];
+  const put=(pc,k)=>{const sl=slots[k];pc.classList.remove("sel","drag","back");pc.style.transform="";sl.classList.remove("hint");sl.appendChild(pc);pc.onpointerdown=null;placed++;sel=null;
+   if(placed===N){bd.classList.add("done");snd(i);burst();G.pz=(G.pz||0)+1;IQ.LS.set(K,G);
+    $("msg").innerHTML="";const nm=document.createElement("div");nm.className="pzname";nm.innerHTML=`MasyaAllah! Ini huruf <b class="ar">${H[i][0]}</b> <b>(${H[i][1]})</b><br><button class="btn" id="nx" style="margin-top:12px">${r+1<qs.length?"Puzzle berikutnya ›":"Selesai 🎉"}</button> <button class="btn g" id="dg">🔊 Dengar</button>`;
+    $("tr").replaceWith(nm);$("nx").onclick=()=>{r++;round()};$("dg").onclick=()=>snd(i)}};
+  const wrong=pc=>{pc.classList.remove("no");void pc.offsetWidth;pc.classList.add("no");$("msg").textContent="Belum pas, coba tempat lain ya 😊"};
+  const slotAt=(x,y)=>slots.find(sl=>{const b=sl.getBoundingClientRect();return x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom&&!sl.querySelector(".pc")});
+  slots.forEach(sl=>sl.onclick=()=>{if(!sel||sl.querySelector(".pc"))return;const k=+sel.dataset.k;if(+sl.dataset.k===k)put(sel,k);else{wrong(sel)}});
+  [...$("tr").querySelectorAll(".pc")].forEach(pc=>{
+   pc.onpointerdown=e=>{e.preventDefault();pc.setPointerCapture(e.pointerId);const sx=e.clientX,sy=e.clientY;let moved=false,last=null;pc.classList.remove("back");
+    pc.onpointermove=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.hypot(dx,dy)<8)return;moved=true;pc.classList.add("drag");pc.style.transform=`translate(${dx}px,${dy}px)`;
+     const sl=slotAt(ev.clientX,ev.clientY);if(sl!==last){last&&last.classList.remove("hint");sl&&sl.classList.add("hint");last=sl}};
+    pc.onpointerup=pc.onpointercancel=ev=>{pc.onpointermove=pc.onpointerup=pc.onpointercancel=null;last&&last.classList.remove("hint");
+     if(!moved){if(sel&&sel!==pc)sel.classList.remove("sel");sel=sel===pc?null:pc;pc.classList.toggle("sel",sel===pc);$("msg").textContent=sel?"Sekarang ketuk tempatnya di papan":"Susun kepingan ke papan di atas";return}
+     const sl=slotAt(ev.clientX,ev.clientY);
+     if(sl&&+sl.dataset.k===+pc.dataset.k){put(pc,+pc.dataset.k);$("msg").textContent=placed<N?"Pas! Lanjutkan 👍":""}
+     else{pc.classList.remove("drag");pc.classList.add("back");pc.style.transform="";if(sl)wrong(pc)}}}})};
+ const end=()=>{IQ.act("game","Mini game · Puzzle Huruf","games/index.html");$("sub").textContent="Semua puzzle selesai";
+  $("play").innerHTML=`<div class="card end"><b>🧩⭐</b><h2>Hebat, ${qs.length} puzzle selesai!</h2><p>Huruf: <span class="ar" style="font-size:30px">${qs.map(i=>H[i][0]).join(" ")}</span></p><button class="btn" id="again">Main lagi</button> <button class="btn g" id="out">Pilih permainan</button></div>`;
+  $("again").onclick=()=>pzRun(n);$("out").onclick=home};
+ round()}
 IQ.seen("game","Mini games","games/index.html");
 home();
 }
