@@ -72,12 +72,14 @@
 .hear{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 12px}
 .hear button{width:60px;height:60px;border-radius:50%;background:#3290F0;color:#fff;font-size:28px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 #12457A}
 /* ---- Kereta Hijaiyah ---- */
+
+
 .mode{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .mode button{border-radius:22px;padding:18px 12px;color:#fff;font-size:19px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.2)}
 .mode button small{display:block;font-size:13px;font-weight:600;opacity:.92}
 .rail{position:relative;margin:8px 0 6px;padding:10px 0 18px;overflow:hidden}
 .rail::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:6px;background:repeating-linear-gradient(90deg,#6E665C 0 14px,transparent 14px 22px),#b9ad9c;border-top:2px solid #6E665C}
-.train{display:flex;flex-direction:row-reverse;justify-content:flex-start;align-items:flex-end;gap:4px;transition:transform 1.6s ease-in}
+.train{display:flex;flex-direction:row-reverse;justify-content:flex-start;align-items:flex-end;gap:4px;transition:transform 1.8s cubic-bezier(.55,0,.85,.4)}
 .train.go{transform:translateX(140%)}
 .loco{flex:none;font-size:var(--cw);line-height:1;transform:scaleX(-1)}
 .car{flex:none;width:var(--cw);height:calc(var(--cw) * .86);border:1.5px solid var(--ink);border-radius:10px 10px 6px 6px;display:grid;place-items:center;font:700 calc(var(--cw) * .5)/1 "Scheherazade New",serif;position:relative;background:#FFFDF8;padding-top:4px}
@@ -222,6 +224,18 @@ $("gFish").onclick=()=>{start("Pancing Huruf","Dengarkan bunyinya, lalu pancing 
   $("again").onclick=()=>$("gFish").onclick();$("out").onclick=home};
  ask()};
 
+/* suara kereta: peluit "tuut tuut" lalu bunyi roda, dibuat langsung dengan Web Audio */
+let AC=null;
+function trainSound(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+ const C=AC,t0=C.currentTime+.05,out=C.createGain();out.gain.value=.9;out.connect(C.destination);
+ const toot=(at,dur)=>{const g=C.createGain();g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.22,at+.06);g.gain.setValueAtTime(.22,at+dur-.12);g.gain.linearRampToValueAtTime(0,at+dur);g.connect(out);
+  [523,659,784].forEach((f,k)=>{const o=C.createOscillator();o.type=k?"triangle":"sawtooth";o.frequency.setValueAtTime(f*.94,at);o.frequency.linearRampToValueAtTime(f,at+.12);
+   const lp=C.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2200;const v=C.createGain();v.gain.value=k?.5:.18;o.connect(lp);lp.connect(v);v.connect(g);o.start(at);o.stop(at+dur+.05)})};
+ toot(t0,.45);toot(t0+.6,.75);
+ const len=C.sampleRate*.12,buf=C.createBuffer(1,len,C.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+ let at=t0+1.3,gap=.34,k=0;while(at<t0+3.3){const src=C.createBufferSource();src.buffer=buf;const bp=C.createBiquadFilter();bp.type="bandpass";bp.frequency.value=k%2?520:360;bp.Q.value=1.2;
+  const g=C.createGain();const fade=Math.max(0,1-(at-t0-1.3)/2.2);g.gain.value=(k%2?2.2:3.2)*fade;src.connect(bp);bp.connect(g);g.connect(out);src.start(at);at+=gap;gap=Math.max(.13,gap*.9);k++}
+}catch(e){}}
 /* ---- Kereta Hijaiyah ---- */
 $("gTrain").onclick=()=>{stopFish();start("Kereta Hijaiyah","Pilih cara bermain");
  $("play").innerHTML=`<div class="mode"><button id="mHint" style="background:#0F936A">Belajar<small>Gerbong kosong diberi huruf samar</small></button><button id="mBlind" style="background:#F2705F">Tantangan<small>Tanpa petunjuk</small></button></div><p class="soft" style="margin-top:16px">Ada 7 stasiun. Di tiap stasiun, ketuk gerbong huruf sesuai urutan hijaiyah, mulai dari yang paling dekat dengan lokomotif.</p>`;
@@ -236,8 +250,8 @@ function trainRun(blind){const N=4,S=Math.ceil(H.length/N);let st=0;
    <div class="yard" style="--cw:${cw}px" id="yd">${shuf(seg.map((i,k)=>({i,k}))).map(o=>`<button class="car" data-k="${o.k}" style="background:${FC[o.k%FC.length]};color:#17140F" aria-label="Gerbong">${H[o.i][0]}</button>`).join("")}</div>`;
   $("yd").onclick=e=>{const b=e.target.closest(".car");if(!b||lock||b.classList.contains("gone"))return;const k=+b.dataset.k;snd(seg[k]);
    if(k===nx){b.classList.add("gone");const slot=$("tn").querySelector(`[data-s="${k}"]`);slot.className="car in";slot.style.background=b.style.background;nx++;
-    if(nx===seg.length){lock=true;$("msg").textContent="Tuut tuut! Keretanya berangkat 🚂";setTimeout(()=>$("tn").classList.add("go"),400);
-     st++;if(st>(G.train||0)){G.train=st;IQ.LS.set(K,G)}setTimeout(station,2200)}
+    if(nx===seg.length){lock=true;$("msg").textContent="Tuut tuut! Keretanya berangkat 🚂";setTimeout(trainSound,250);setTimeout(()=>$("tn").classList.add("go"),1500);
+     st++;if(st>(G.train||0)){G.train=st;IQ.LS.set(K,G)}setTimeout(station,3400)}
     else $("msg").innerHTML=`Pas! Sekarang huruf sesudah <span class="ar" style="font-size:28px">${H[seg[k]][0]}</span>`}
    else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("msg").textContent="Belum urutannya, coba yang lain 😊"}}};
  const finish=()=>{IQ.act("game","Mini game · Kereta Hijaiyah","games/index.html");burst();

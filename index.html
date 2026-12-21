@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Belajar Mengaji Iqra'</title>
+<title>Belajar Mengaji Iqra&#39;</title>
 <meta name="claude:search" content="Aplikasi belajar mengaji untuk anak 3–7 tahun dengan beranda bergaya kartu warna solid bergaris hitam: sapaan anak, deretan tanggal streak ngaji, jadwal sholat per kota dengan kartu centang untuk mencatat sholat, kartu lanjutkan belajar, dan menu Iqra' Jilid 1–4, menulis huruf, doa harian, Juz 'Amma, hafalan serta mini games. Progres tersimpan per profil anak dan laporan bisa dikirim lewat WhatsApp.">
 <meta name="theme-color" content="#F1ECE4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -244,7 +244,7 @@ const ICON={
 const AR=t=>`<span class="ar">${t}</span>`;
 const M=[
  {id:"buku",name:"Buku Iqra'",sub:"Baca per halaman",href:"buku/index.html",p:"st",ic:ICON.book,prog:null},
- {id:"j1",name:"Hijaiyah",sub:"Iqra' Jilid 1",href:"jilid1/index.html",p:"mu",ic:AR("ا ب"),prog:()=>[g("iqra1-v1",{done:[]}).done.length,29]},
+ {id:"j1",name:"Hijaiyah",sub:"Pengenalan huruf",href:"jilid1/index.html",p:"mu",ic:AR("ا ب"),prog:()=>[g("iqra1-v1",{done:[]}).done.length,29]},
  {id:"j2",name:"Huruf Sambung",sub:"Iqra' Jilid 2",href:"jilid2/index.html",p:"gr",ic:AR("بَا"),prog:()=>{const s=g("iqra2-v1",{});return[(s.f||[]).length+(s.p||[]).length+(s.w||[]).length,75]}},
  {id:"j3",name:"Makhraj",sub:"Jilid 3",href:"jilid3/index.html",p:"co",ic:ICON.mouth,prog:()=>[g("iqra3-v1",{seen:[]}).seen.length,33]},
  {id:"j4",name:"Tajwid",sub:"Jilid 4",href:"jilid4/index.html",p:"st",ic:AR("نّ"),prog:()=>[g("iqra4-v1",{done:[]}).done.length,16]},
@@ -272,7 +272,7 @@ function render(){
  const m=M.find(x=>x.id===best&&x.prog)||M.find(x=>x.prog),q=pc(m),c=$("cont");
  c.setAttribute("style",sty(m.p));c.classList.toggle("mu-ink",m.p==="mu");c.href=m.href;$("cIc").innerHTML=m.ic;
  $("cPct").textContent=q.p+"% · "+q.n+"/"+q.t;$("cTitle").textContent=m.name;
- $("cSub").textContent=m.id===best&&last[best].label?"Terakhir: "+last[best].label:m.sub+(q.n?"":" · mulai dari awal");
+ $("cSub").textContent=m.id===best&&last[best].label?"Terakhir: "+last[best].label:m.sub;
  $("cGo").textContent=q.n?"Lanjut":"Mulai";
  /* hari & streak */
  const act=g("iq-act",{}),out=[];
