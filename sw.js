@@ -1,5 +1,5 @@
 /* Service worker: aplikasi tetap bisa dibuka tanpa internet. CV diganti setiap rilis (tools/version.py). */
-const CV="iq-20261221140729";
+const CV="iq-20261221142918";
 const CORE=["./", "index.html", "common.css", "common.js", "kartu.css", "manifest.webmanifest", "version.json", "lib/adhan.js", "data/juzamma.json", "fonts/sch-400.woff2", "fonts/sch-700.woff2", "jilid4/fonts/sch-400.woff2", "jilid4/fonts/sch-700.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png", "jilid1/index.html", "jilid2/index.html", "jilid3/index.html", "jilid4/index.html", "menulis/index.html", "doa/index.html", "juzamma/index.html", "hafalan/index.html", "games/index.html", "buku/index.html"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CV).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CV).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

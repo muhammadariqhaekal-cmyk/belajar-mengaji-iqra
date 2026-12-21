@@ -3,6 +3,7 @@
 @font-face{font-family:"Scheherazade New";font-weight:700;font-display:swap;src:url(fonts/sch-700.woff2) format("woff2")}
 :root{color-scheme:light;--bg:#F1ECE4;--card:#F8F4ED;--ink:#17140F;--soft:#6E665C;--line:#17140F;--edge:#17140F;--brand:#3290F0;--brand-sh:#12457A;--green:#0F936A;--green-sh:#0B4F39;--sun:#ffd23f}
 
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,"Baloo 2",system-ui,sans-serif;overflow-x:clip}
