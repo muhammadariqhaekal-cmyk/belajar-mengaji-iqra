@@ -1,0 +1,17 @@
+{
+  "name": "Belajar Mengaji Iqra'",
+  "short_name": "Iqra'",
+  "description": "Belajar mengaji untuk anak 3–7 tahun: Iqra', makhraj, tajwid, menulis, doa, Juz 'Amma, hafalan dan mini games.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1ECE4",
+  "theme_color": "#F1ECE4",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

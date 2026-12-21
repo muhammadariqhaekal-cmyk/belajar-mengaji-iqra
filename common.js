@@ -101,3 +101,8 @@
     addEventListener("online",check)}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
+
+/* ===== Pasang sebagai aplikasi (service worker) ===== */
+(function(){try{if(!("serviceWorker" in navigator))return;var me=document.currentScript,base=me&&me.src?new URL(".",me.src).href:"./";
+ addEventListener("load",function(){navigator.serviceWorker.register(base+"sw.js").catch(function(){})})}catch(e){}})();
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__iqInstall=e;document.dispatchEvent(new Event("iq-can-install"))});
