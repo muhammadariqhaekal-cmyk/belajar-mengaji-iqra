@@ -16,7 +16,7 @@
   /* kunci untuk profil tertentu */
   const keyFor=(base,id)=>id==="a"?base:base+":"+id;
   /* semua kunci data milik satu profil (untuk cadangan & hapus) */
-  const BASES=["iqra1-v1","iqra2-v1","iqra3-v1","iqra4-v1","iq-tulis","iq-act","iq-last","iq-sholat","iq-hafal","iq-doa","iq-game"];
+  const BASES=["iqra1-v1","iqra2-v1","iqra3-v1","iqra4-v1","iq-tulis","iq-act","iq-last","iq-sholat","iq-hafal","iq-doa","iq-game","iq-buku"];
   const IQ={
     LS,COLORS,
     profiles:()=>P,

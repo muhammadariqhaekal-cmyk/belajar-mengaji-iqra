@@ -243,6 +243,7 @@ const ICON={
  mouth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 10c3 6 15 6 18 0-6 2-12 2-18 0z" fill="currentColor"/><path d="M8 4c1 1 2 1 4 0 2 1 3 1 4 0"/></svg>'};
 const AR=t=>`<span class="ar">${t}</span>`;
 const M=[
+ {id:"buku",name:"Buku Iqra'",sub:"Baca per halaman",href:"buku/index.html",p:"st",ic:ICON.book,prog:null},
  {id:"j1",name:"Hijaiyah",sub:"Iqra' Jilid 1",href:"jilid1/index.html",p:"mu",ic:AR("ا ب"),prog:()=>[g("iqra1-v1",{done:[]}).done.length,29]},
  {id:"j2",name:"Huruf Sambung",sub:"Iqra' Jilid 2",href:"jilid2/index.html",p:"gr",ic:AR("بَا"),prog:()=>{const s=g("iqra2-v1",{});return[(s.f||[]).length+(s.p||[]).length+(s.w||[]).length,75]}},
  {id:"j3",name:"Makhraj",sub:"Jilid 3",href:"jilid3/index.html",p:"co",ic:ICON.mouth,prog:()=>[g("iqra3-v1",{seen:[]}).seen.length,33]},
@@ -268,7 +269,7 @@ function render(){
   return`<a class="gcard${m.p==="mu"?" mu-ink":""}" href="${m.href}" style="${sty(m.p)}">${WAVE}<span class="ic">${m.ic}</span>${n?`<span class="n">${n}</span>`:""}<span><small>${esc(st)}</small><strong>${esc(m.name)}</strong></span></a>`}).join("");
  /* lanjutkan */
  const last=g("iq-last",{});let best=null;Object.keys(last).forEach(k=>{if(!best||last[k].t>last[best].t)best=k});
- const m=M.find(x=>x.id===best&&x.prog)||M[0],q=pc(m),c=$("cont");
+ const m=M.find(x=>x.id===best&&x.prog)||M.find(x=>x.prog),q=pc(m),c=$("cont");
  c.setAttribute("style",sty(m.p));c.classList.toggle("mu-ink",m.p==="mu");c.href=m.href;$("cIc").innerHTML=m.ic;
  $("cPct").textContent=q.p+"% · "+q.n+"/"+q.t;$("cTitle").textContent=m.name;
  $("cSub").textContent=m.id===best&&last[best].label?"Terakhir: "+last[best].label:m.sub+(q.n?"":" · mulai dari awal");

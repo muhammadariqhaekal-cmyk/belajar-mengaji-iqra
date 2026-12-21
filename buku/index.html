@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buku Baca Iqra'</title>
+<meta name="claude:search" content="Buku baca digital untuk anak dengan urutan materi seperti Iqra' Jilid 1: halaman demi halaman huruf hijaiyah berharakat fathah, kotak huruf baru di atas, baris latihan dibaca dari kanan ke kiri, halaman ulangan, petunjuk untuk guru, geser untuk membalik halaman, dan halaman terakhir yang dibaca tersimpan per anak.">
+<link rel="stylesheet" href="../common.css">
+<style>
+[hidden]{display:none!important}
+html,body{height:100%}
+body{overflow:hidden}
+.app{height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
+.bar{margin-bottom:0}
+/* pilih jilid */
+#pick{overflow:auto;padding:16px 2px 40px;flex:1}
+.jl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.jc{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;padding:16px;border-radius:16px;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--sh);background:var(--c);color:#fff;text-decoration:none;overflow:hidden}
+.jc.mu{color:var(--ink)}
+.jc small{font-size:13px;opacity:.9}
+.jc strong{font-size:26px;font-weight:500;line-height:1.1}
+.jc .ar{font-size:34px;line-height:1.2;display:block;text-align:left;padding-right:60px}
+.jc.off{background:var(--card);color:var(--soft);box-shadow:5px 5px 0 var(--ink);pointer-events:none}
+.jc .tag{position:absolute;top:12px;right:12px;font-size:12px;font-weight:600;background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:2px 10px}
+.jc.off .tag{background:var(--ink)}
+.note{margin-top:22px;font-size:14px;color:var(--soft)}
+/* buku */
+#read{flex:1;display:flex;flex-direction:column;min-height:0}
+.book{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.book::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:16px 8px 12px;display:flex}
+.paper{flex:1;container-type:size;background:#FFFDF8;border:1.5px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;padding:10px 14px 8px;position:relative;overflow:hidden}
+.paper::before{content:"";position:absolute;inset:6px;border:1px solid rgba(23,20,15,.18);border-radius:11px;pointer-events:none}
+.ph{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);font-weight:500;padding:0 4px}
+.new{display:flex;justify-content:center;gap:12px;margin:6px 0 4px;direction:rtl}
+.new b{display:grid;place-items:center;width:min(26cqw,19cqh);height:min(26cqw,19cqh);border-radius:14px;background:#E4B23E;border:1.5px solid var(--ink);box-shadow:3px 3px 0 #6E5319;font:700 min(17cqw,12.5cqh)/1 "Scheherazade New",serif;padding-top:2%}
+.lbl{text-align:center;margin:6px 0 2px}
+.lbl span{display:inline-block;font-size:13px;font-weight:600;background:#0F936A;color:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:2px 14px}
+.rows{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
+.row{display:flex;justify-content:space-between;align-items:center;direction:rtl;font:700 min(8.6cqw,6.4cqh)/1.6 "Scheherazade New",serif;border-bottom:1px dashed rgba(23,20,15,.22);padding:0 2%}
+.row:last-child{border-bottom:0}
+.row .g{white-space:nowrap;display:inline-flex;gap:.22em}
+.paper.dense .row{font-size:min(7.4cqw,6cqh);padding:0}
+.paper.dense .row .g{gap:.16em}
+.row i{font-style:normal}
+.pf{text-align:center;font-size:13px;color:var(--soft);font-weight:600}
+/* sampul */
+.cover{justify-content:center;text-align:center;gap:2.5cqh;padding:5cqh 7cqw}
+.cover .big{font:700 min(30cqw,18cqh)/1.1 "Scheherazade New",serif;color:#0F936A}
+.cover h2{margin:0;font-size:min(8cqw,5cqh);font-weight:600;line-height:1.15}
+.cover h2 b{font-weight:700}
+.cover .sub{color:var(--soft);font-size:min(4.2cqw,2.8cqh)}
+.tip{text-align:start;background:#F8F4ED;border:1.5px solid var(--ink);border-radius:14px;padding:3cqh 5cqw;font-size:min(3.9cqw,2.6cqh);line-height:1.5}
+.tip>b{display:block;margin-bottom:4px}
+.tip ol{margin:0;padding-inline-start:1.2em}
+.done{justify-content:center;text-align:center;gap:3cqh}
+.done .big{font-size:min(22cqw,14cqh)}
+.done h2{margin:0;font-size:min(7cqw,4.5cqh)}
+/* kontrol */
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px calc(12px + env(safe-area-inset-bottom))}
+.ctl button{width:52px;height:48px;border-radius:12px;background:var(--card);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:24px;font-weight:700}
+.ctl button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.ctl button:disabled{opacity:.35;box-shadow:none}
+.ctl select{flex:1;max-width:220px;height:44px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink);text-align:center;text-align-last:center;font-weight:600;font-size:15px;padding:0 10px}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="bar"><a class="back" id="back" href="../index.html#belajar" aria-label="Kembali">‹</a><div><h1 id="ttl">Buku <b>Iqra'</b></h1><p id="sub">Pilih jilid yang sedang dibaca</p></div></div>
+ <div id="pick"><div class="jl" id="jl"></div>
+  <p class="note">Urutan materi mengikuti metode Iqra' karya KH. As'ad Humam. Latihan di buku ini disusun sendiri untuk aplikasi ini, jadi tetap pakai buku Iqra' aslinya di kelas.</p></div>
+ <div id="read" hidden><div class="book" id="book"></div>
+  <div class="ctl"><button id="prev" aria-label="Halaman sebelumnya">‹</button><select id="jump" aria-label="Pilih halaman"></select><button id="next" aria-label="Halaman berikutnya">›</button></div></div>
+</div>
+<script src="../common.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const K=IQ.key("iq-buku");let ST=IQ.LS.get(K,{p:{}});
+
+/* ===== Jilid 1: huruf tunggal berharakat fathah ===== */
+const L={a:"أَ",b:"بَ",t:"تَ",ts:"ثَ",j:"جَ",h:"حَ",kh:"خَ",d:"دَ",dz:"ذَ",r:"رَ",z:"زَ",s:"سَ",sy:"شَ",sh:"صَ",dh:"ضَ",th:"طَ",zh:"ظَ",ain:"عَ",gh:"غَ",f:"فَ",q:"قَ",k:"كَ",l:"لَ",m:"مَ",n:"نَ",w:"وَ",hh:"هَ",hz:"ءَ",y:"يَ"};
+const PLAN1=[["a","b"],["t"],["ts"],{u:["b","t","ts"]},["j"],["h"],["kh"],{u:["j","h","kh"]},["d"],["dz"],["r"],["z"],{u:["d","dz","r","z"]},
+ ["s"],["sy"],["sh"],["dh"],{u:["s","sy","sh","dh"]},["th"],["zh"],["ain"],["gh"],{u:["th","zh","ain","gh"]},
+ ["f"],["q"],["k"],["l"],{u:["f","q","k","l"]},["m"],["n"],["w"],["hh"],["hz"],["y"],{u:["m","n","w","hh","hz","y"]},{all:1},{all:1}];
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function build1(){const pages=[],known=[];
+ PLAN1.forEach((it,pi)=>{const R=rng(pi*7919+101),pick=a=>a[Math.floor(R()*a.length)];
+  let focus,kind;
+  if(Array.isArray(it)){it.forEach(k=>{if(!known.includes(k))known.push(k)});focus=it;kind="new"}
+  else if(it.u){focus=it.u;kind="rev"}else{focus=known.slice();kind="all"}
+  const nRows=kind==="new"?6:7,rows=[];let prev="";
+  for(let r=0;r<nRows;r++){
+   const len=known.length<4?2:(kind==="all"||r%2)?3:2,row=[];let hasF=false;
+   for(let g=0;g<3;g++){let grp,tries=0;
+    do{grp=[];for(let i=0;i<len;i++){const useF=R()<(kind==="rev"?.7:.55);grp.push(useF?pick(focus):pick(known))}tries++}
+    while((grp.join()===prev||(grp.every(x=>x===grp[0])&&R()<.7))&&tries<20);
+    prev=grp.join();if(grp.some(x=>focus.includes(x)))hasF=true;row.push(grp)}
+   if(!hasF)row[1][0]=pick(focus);
+   rows.push(row.map(g=>g.map(k=>L[k]).join(" ")))}
+  pages.push({kind,neu:kind==="new"?it.map(k=>L[k]):null,rows})});
+ return pages}
+const J={1:{name:"Jilid 1",sub:"Huruf tunggal berharakat fathah",ic:"أَ بَ",pages:null,build:build1,
+ tips:["Baca langsung bunyinya: <b>a, ba, ta</b>. Tidak dieja (alif fathah a).","Baca dari <b>kanan ke kiri</b>, baris demi baris.","Kotak kuning di atas halaman adalah <b>huruf baru</b>. Kenalkan dulu sebelum membaca barisnya.","Pindah halaman setelah anak lancar membaca seluruh halaman tanpa salah."]},
+ 2:{name:"Jilid 2",sub:"Huruf sambung dan bacaan panjang",ic:"بَا"},3:{name:"Jilid 3",sub:"Kasrah dan dhammah",ic:"بِ بُ"},
+ 4:{name:"Jilid 4",sub:"Tanwin, sukun, qalqalah",ic:"بً"},5:{name:"Jilid 5",sub:"Alif lam, tasydid, waqaf",ic:"الْ"},6:{name:"Jilid 6",sub:"Nun mati, tanwin, fawatih",ic:"الٓمٓ"}};
+const PAL=[["#E4B23E","#6E5319","mu"],["#0F936A","#0B4F39"],["#F2705F","#7A2E24"],["#36628B","#1B3550"],["#3290F0","#12457A"],["#0F936A","#0B4F39"]];
+
+function pick(){$("pick").hidden=false;$("read").hidden=true;$("ttl").innerHTML="Buku <b>Iqra'</b>";$("sub").textContent="Pilih jilid yang sedang dibaca";$("back").href="../index.html#belajar";$("back").onclick=null;
+ $("jl").innerHTML=Object.keys(J).map((n,i)=>{const j=J[n],ok=!!j.build,[c,sh,cl]=PAL[i],p=ST.p[n];
+  return`<a class="jc ${cl||""} ${ok?"":"off"}" href="?j=${n}" style="--c:${c};--sh:${sh}"><span class="tag">${ok?(p?"hal. "+(p+0):"Mulai"):"Segera"}</span><span class="ar">${j.ic}</span><span><small>${j.sub}</small><br><strong>${j.name}</strong></span></a>`}).join("")}
+
+function open(n){const j=J[n];if(!j||!j.build)return pick();if(!j.pages)j.pages=j.build();
+ $("pick").hidden=true;$("read").hidden=false;$("ttl").innerHTML="Buku Iqra' <b>"+j.name+"</b>";$("sub").textContent=j.sub;
+ $("back").href="./";$("back").onclick=e=>{e.preventDefault();history.replaceState(null,"","./");pick()};
+ const tot=j.pages.length,pg=[];
+ pg.push(`<section class="pg"><div class="paper cover"><div class="big ar">${j.ic}</div><h2>Buku Iqra' <b>${j.name}</b></h2><div class="sub">${j.sub} · ${tot} halaman</div><div class="tip"><b>Petunjuk untuk guru dan orang tua</b><ol>${j.tips.map(t=>`<li>${t}</li>`).join("")}</ol></div><div class="sub">Geser ke kiri untuk mulai membaca ›</div></div></section>`);
+ j.pages.forEach((p,i)=>{pg.push(`<section class="pg"><div class="paper${p.rows.some(r=>r.join(" ").split(" ").length>7)?" dense":""}"><div class="ph"><span>${j.name}</span><span>${p.kind==="new"?"Huruf baru":p.kind==="rev"?"Ulangan":"Ulangan semua huruf"}</span></div>${
+   p.neu?`<div class="new">${p.neu.map(x=>`<b>${x}</b>`).join("")}</div>`:`<div class="lbl"><span>${p.kind==="rev"?"Ulangan":"Ulangan semua huruf"}</span></div>`
+  }<div class="rows">${p.rows.map(r=>`<div class="row">${r.map(g=>`<span class="g">${g.split(" ").map(x=>`<i>${x}</i>`).join("")}</span>`).join("")}</div>`).join("")}</div><div class="pf">${i+1}</div></div></section>`)});
+ pg.push(`<section class="pg"><div class="paper done"><div class="big">🎉</div><h2>Alhamdulillah, ${j.name} selesai!</h2><p class="soft">Kalau semua halaman sudah lancar, lanjut ke jilid berikutnya bersama guru.</p><button class="btn" id="toTop">Kembali ke halaman 1</button></div></section>`);
+ const bk=$("book");bk.innerHTML=pg.join("");
+ $("jump").innerHTML=[`<option value="0">Sampul</option>`,...j.pages.map((p,i)=>`<option value="${i+1}">Halaman ${i+1} / ${tot}</option>`),`<option value="${tot+1}">Selesai</option>`].join("");
+ const W=()=>bk.clientWidth,cur=()=>Math.round(bk.scrollLeft/W()),go=(k,sm)=>bk.scrollTo({left:k*W(),behavior:sm?"smooth":"auto"});
+ let last=-1,tm=null;
+ const upd=()=>{const k=cur();if(k===last)return;last=k;$("jump").value=k;$("prev").disabled=k<=0;$("next").disabled=k>=tot+1;
+  clearTimeout(tm);tm=setTimeout(()=>{ST.p[n]=Math.min(k,tot);IQ.LS.set(K,ST);if(k>=1&&k<=tot)IQ.act("buku","Buku "+j.name+" · hal. "+k,"buku/?j="+n)},600)};
+ bk.onscroll=()=>requestAnimationFrame(upd);
+ $("prev").onclick=()=>go(cur()-1,1);$("next").onclick=()=>go(cur()+1,1);$("jump").onchange=e=>go(+e.target.value,0);
+ $("toTop").onclick=()=>go(1,1);
+ onkeydown=e=>{if($("read").hidden)return;if(e.key==="ArrowRight")go(cur()+1,1);if(e.key==="ArrowLeft")go(cur()-1,1)};
+ onresize=()=>{const k=last<0?0:last;go(k,0)};
+ const start=ST.p[n]||0;requestAnimationFrame(()=>{go(start,0);upd()});
+ IQ.seen("buku","Buku "+j.name,"buku/?j="+n)}
+
+const q=new URLSearchParams(location.search).get("j");
+if(q)open(q);else pick();
+}
+</script>
+</body>
+</html>
