@@ -1,3 +1,9 @@
+/* Pindahan dari alamat lama (Netlify): progres dibawa lewat #iqmig=..., dipasang sekali bila di sini belum ada data */
+(function(){try{var h=location.hash;if(h.indexOf("#iqmig=")!==0)return;
+ var raw=decodeURIComponent(escape(atob(h.slice(7).replace(/-/g,"+").replace(/_/g,"/")))),d=JSON.parse(raw);
+ var has=false;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf("iq")===0))has=true}
+ if(!has&&d&&typeof d==="object")Object.keys(d).forEach(function(k){if(k.indexOf("iq")===0)localStorage.setItem(k,d[k])});
+ history.replaceState(null,"",location.pathname+location.search)}catch(e){try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}}})();
 /* Belajar Mengaji Iqra' — penyimpanan bersama: profil anak, progres per profil, aktivitas harian.
    Semua data tersimpan di browser/HP masing-masing (localStorage). Profil pertama ("a") memakai
    kunci lama tanpa akhiran supaya progres yang sudah ada tidak hilang. */

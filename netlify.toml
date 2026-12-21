@@ -1,8 +1,11 @@
+# Netlify hanya menayangkan halaman pengalih ke alamat baru (GitHub Pages).
+# Deploy dilewati kecuali folder netlify-pindah atau file ini berubah, supaya kredit tidak terpakai.
 [build]
-  publish = "."
-  command = "python3 tools/version.py"
+  publish = "netlify-pindah"
+  command = ""
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify-pindah/ netlify.toml"
 
 [[headers]]
-  for = "/version.json"
+  for = "/*"
   [headers.values]
-    Cache-Control = "no-store"
+    Cache-Control = "no-cache"
