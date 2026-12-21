@@ -32,14 +32,16 @@ body{overflow:hidden}
 .paper{flex:1;container-type:size;background:#FFFDF8;border:1.5px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;padding:10px 14px 8px;position:relative;overflow:hidden}
 .paper::before{content:"";position:absolute;inset:6px;border:1px solid rgba(23,20,15,.18);border-radius:11px;pointer-events:none}
 .ph{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);font-weight:500;padding:0 4px}
-.new{display:flex;justify-content:center;gap:12px;margin:6px 0 4px;direction:rtl}
-.new b{display:grid;place-items:center;width:min(26cqw,19cqh);height:min(26cqw,19cqh);border-radius:14px;background:#E4B23E;border:1.5px solid var(--ink);box-shadow:3px 3px 0 #6E5319;font:700 min(17cqw,12.5cqh)/1 "Scheherazade New",serif;padding-top:2%}
+.new{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:6px 0 4px;direction:rtl}
+.new b{display:grid;place-items:center;min-width:min(26cqw,19cqh);height:min(26cqw,19cqh);padding-inline:.12em;white-space:nowrap;border-radius:14px;background:#E4B23E;border:1.5px solid var(--ink);box-shadow:3px 3px 0 #6E5319;font:700 min(17cqw,12.5cqh)/1 "Scheherazade New",serif;padding-top:2%}
 .lbl{text-align:center;margin:6px 0 2px}
 .lbl span{display:inline-block;font-size:13px;font-weight:600;background:#0F936A;color:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:2px 14px}
 .rows{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
 .row{display:flex;justify-content:space-between;align-items:center;direction:rtl;font:700 min(8.6cqw,6.4cqh)/1.6 "Scheherazade New",serif;border-bottom:1px dashed rgba(23,20,15,.22);padding:0 2%}
 .row:last-child{border-bottom:0}
 .row .g{white-space:nowrap;display:inline-flex;gap:.22em}
+.new.sm b{font-size:min(12cqw,9.5cqh);min-width:min(22cqw,16cqh);height:min(22cqw,16cqh)}
+.new .cap{width:100%;text-align:center;font:500 12px Poppins,sans-serif;color:var(--soft);direction:ltr;margin-top:-4px}
 .paper.dense .row{font-size:min(7.4cqw,6cqh);padding:0}
 .paper.dense .row .g{gap:.16em}
 .row i{font-style:normal}
@@ -98,11 +100,52 @@ function build1(){const pages=[],known=[];
     prev=grp.join();if(grp.some(x=>focus.includes(x)))hasF=true;row.push(grp)}
    if(!hasF)row[1][0]=pick(focus);
    rows.push(row.map(g=>g.map(k=>L[k]).join(" ")))}
-  pages.push({kind,neu:kind==="new"?it.map(k=>L[k]):null,rows})});
+  pages.push({kind,neu:kind==="new"?it.map(k=>L[k]):null,rows,dense:rows.some(r=>r.join(" ").split(" ").length>7)})});
+ return pages}
+
+/* ===== Jilid 2: huruf sambung berharakat fathah + mad (fathah bertemu alif) ===== */
+const B={a:"ا",b:"ب",t:"ت",ts:"ث",j:"ج",h:"ح",kh:"خ",d:"د",dz:"ذ",r:"ر",z:"ز",s:"س",sy:"ش",sh:"ص",dh:"ض",th:"ط",zh:"ظ",ain:"ع",gh:"غ",f:"ف",q:"ق",k:"ك",l:"ل",m:"م",n:"ن",w:"و",hh:"ه",y:"ي"};
+const NC=["a","d","dz","r","z","w"];
+const F="َ",ALIF="ا",TW="ـ";
+const forms=k=>NC.includes(k)?[B[k],TW+B[k]]:[B[k]+TW,TW+B[k]+TW,TW+B[k]];
+const ALLK=["b","t","ts","j","h","kh","d","dz","r","z","s","sy","sh","dh","th","zh","ain","gh","f","q","k","l","m","n","w","hh","y"];
+const PLAN2=[
+ {mad:["b","t","ts","n","y"]},{mad:["j","h","kh","d","dz","r","z"]},{mad:["s","sy","sh","dh","th","zh"]},{mad:["ain","gh","f","q","k","l","m","w","hh"]},{madrev:1},
+ {f:["b","t","ts"]},{f:["n","y"]},{u:["b","t","ts","n","y"]},{f:["j","h","kh"]},{f:["s","sy"]},{u:["j","h","kh","s","sy"]},
+ {f:["sh","dh"]},{f:["th","zh"]},{f:["ain","gh"]},{u:["sh","dh","th","zh","ain","gh"]},
+ {f:["f","q"]},{f:["k","l"]},{f:["m","hh"]},{u:["f","q","k","l","m","hh"]},
+ {f:["a","d","dz"]},{f:["r","z","w"]},{u:["a","d","dz","r","z","w"]},
+ {lamalif:1},{wm:2},{wm:3},{wm:3},{wm:4},{wall:3},{wall:3},{wall:4},{wall:4}];
+function build2(){const pages=[];let known=[];
+ const word=(R,len,focus,pool,madP)=>{const w=[],pick=a=>a[Math.floor(R()*a.length)];const fpos=Math.floor(R()*len);
+  for(let i=0;i<len;i++){let k=i===fpos?pick(focus):pick(pool);
+   if(k==="a"&&i>0)k=pick(pool.filter(x=>x!=="a"))||"b";w.push(k)}
+  let mi=R()<madP?Math.floor(R()*len):-1;if(mi>=0&&w[mi]==="a")mi=-1;
+  return w.map((k,i)=>(k==="a"?"أَ":B[k]+F)+(i===mi?ALIF:"")).join("")};
+ PLAN2.forEach((it,pi)=>{const R=rng(pi*104729+7),pick=a=>a[Math.floor(R()*a.length)];const rows=[];let pg;
+  if(it.mad||it.madrev){const f=it.mad||ALLK.filter(k=>k!=="a");
+   for(let r=0;r<6;r++){const row=[];for(let g=0;g<3;g++){const a=pick(f),b=pick(f),longA=R()<.5;
+     row.push([B[a]+F+(longA?ALIF:""),B[b]+F+(longA?"":ALIF)].join(" "))}rows.push(row)}
+   pg=it.mad?{kind:"new",head:"Bacaan panjang",neu:[B[it.mad[0]]+F,B[it.mad[0]]+F+ALIF],cap:"kanan pendek · kiri panjang (2 ketukan)",rows,dense:false}
+            :{kind:"rev",label:"Ulangan pendek dan panjang",rows,dense:false}}
+  else if(it.f||it.u){if(it.f)it.f.forEach(k=>{if(!known.includes(k))known.push(k)});const focus=it.f||it.u;
+   const n=known.length;
+   for(let r=0;r<6;r++){const row=[];let prev="";for(let g=0;g<3;g++){let w,t=0;do{w=word(R,n<4?2:(r%3===2?3:2+Math.floor(R()*2)),focus,known,0);t++}while((w===prev||row.includes(w))&&t<20);prev=w;row.push(w)}rows.push(row)}
+   pg=it.f?{kind:"new",head:"Huruf sambung",neu:it.f.map(k=>forms(k).join("\u2002")),sm:true,cap:"dari kanan: bentuk di awal · tengah · akhir kata",rows,dense:false}
+          :{kind:"rev",label:"Ulangan huruf sambung",rows,dense:false};
+   if(it.f&&it.f.length>2){pg.neu=it.f.map(k=>forms(k).join("\u2002"));pg.cap=NC.includes(it.f[0])?"huruf ini tidak menyambung ke huruf sesudahnya":pg.cap}}
+  else if(it.lamalif){const p=known;
+   for(let r=0;r<6;r++){const row=[];for(let g=0;g<3;g++){const x=pick(p.filter(k=>k!=="a"));row.push(R()<.5?"لَا"+B[x]+F:B[x]+F+"لَا")}rows.push(row)}
+   pg={kind:"new",head:"Lam alif",neu:["لَا"],cap:"lam bertemu alif ditulis لا, dibaca panjang",rows,dense:false}}
+  else{const len=it.wm||it.wall,pool=ALLK;
+   for(let r=0;r<6;r++){const row=[];for(let g=0;g<3;g++){let w,t=0;do{w=word(R,len===4?3+Math.floor(R()*2):len,pool,pool,it.wm?.85:.5);t++}while(row.includes(w)&&t<20);row.push(w)}rows.push(row)}
+   pg=it.wm?{kind:"rev",label:"Kata dengan bacaan panjang",head:"Bacaan panjang",rows,dense:len>=4}:{kind:"all",label:"Ulangan semua",rows,dense:len>=4}}
+  pages.push(pg)});
  return pages}
 const J={1:{name:"Jilid 1",sub:"Huruf tunggal berharakat fathah",ic:"أَ بَ",pages:null,build:build1,
  tips:["Baca langsung bunyinya: <b>a, ba, ta</b>. Tidak dieja (alif fathah a).","Baca dari <b>kanan ke kiri</b>, baris demi baris.","Kotak kuning di atas halaman adalah <b>huruf baru</b>. Kenalkan dulu sebelum membaca barisnya.","Pindah halaman setelah anak lancar membaca seluruh halaman tanpa salah."]},
- 2:{name:"Jilid 2",sub:"Huruf sambung dan bacaan panjang",ic:"بَا"},3:{name:"Jilid 3",sub:"Kasrah dan dhammah",ic:"بِ بُ"},
+ 2:{name:"Jilid 2",sub:"Huruf sambung dan bacaan panjang",ic:"بَا",pages:null,build:build2,
+ tips:["Fathah yang diikuti alif dibaca <b>panjang dua ketukan</b>: بَا dibaca <b>baa</b>.","Huruf yang bersambung berubah bentuk di awal, tengah, dan akhir kata. Kotak kuning menunjukkan bentuk-bentuk itu.","Baca <b>satu kata sekaligus</b> dari kanan ke kiri, tidak dipotong per huruf.","Pindah halaman setelah anak lancar membaca seluruh halaman tanpa salah."]},3:{name:"Jilid 3",sub:"Kasrah dan dhammah",ic:"بِ بُ"},
  4:{name:"Jilid 4",sub:"Tanwin, sukun, qalqalah",ic:"بً"},5:{name:"Jilid 5",sub:"Alif lam, tasydid, waqaf",ic:"الْ"},6:{name:"Jilid 6",sub:"Nun mati, tanwin, fawatih",ic:"الٓمٓ"}};
 const PAL=[["#E4B23E","#6E5319","mu"],["#0F936A","#0B4F39"],["#F2705F","#7A2E24"],["#36628B","#1B3550"],["#3290F0","#12457A"],["#0F936A","#0B4F39"]];
 
@@ -115,8 +158,8 @@ function open(n){const j=J[n];if(!j||!j.build)return pick();if(!j.pages)j.pages=
  $("back").href="./";$("back").onclick=e=>{e.preventDefault();history.replaceState(null,"","./");pick()};
  const tot=j.pages.length,pg=[];
  pg.push(`<section class="pg"><div class="paper cover"><div class="big ar">${j.ic}</div><h2>Buku Iqra' <b>${j.name}</b></h2><div class="sub">${j.sub} · ${tot} halaman</div><div class="tip"><b>Petunjuk untuk guru dan orang tua</b><ol>${j.tips.map(t=>`<li>${t}</li>`).join("")}</ol></div><div class="sub">Geser ke kiri untuk mulai membaca ›</div></div></section>`);
- j.pages.forEach((p,i)=>{pg.push(`<section class="pg"><div class="paper${p.rows.some(r=>r.join(" ").split(" ").length>7)?" dense":""}"><div class="ph"><span>${j.name}</span><span>${p.kind==="new"?"Huruf baru":p.kind==="rev"?"Ulangan":"Ulangan semua huruf"}</span></div>${
-   p.neu?`<div class="new">${p.neu.map(x=>`<b>${x}</b>`).join("")}</div>`:`<div class="lbl"><span>${p.kind==="rev"?"Ulangan":"Ulangan semua huruf"}</span></div>`
+ j.pages.forEach((p,i)=>{pg.push(`<section class="pg"><div class="paper${p.dense?" dense":""}"><div class="ph"><span>${j.name}</span><span>${p.head||(p.kind==="new"?"Huruf baru":p.kind==="rev"?"Ulangan":"Ulangan semua huruf")}</span></div>${
+   p.neu?`<div class="new${p.sm?" sm":""}">${p.neu.map(x=>`<b>${x}</b>`).join("")}${p.cap?`<span class="cap">${p.cap}</span>`:""}</div>`:`<div class="lbl"><span>${p.label||(p.kind==="rev"?"Ulangan":"Ulangan semua huruf")}</span></div>`
   }<div class="rows">${p.rows.map(r=>`<div class="row">${r.map(g=>`<span class="g">${g.split(" ").map(x=>`<i>${x}</i>`).join("")}</span>`).join("")}</div>`).join("")}</div><div class="pf">${i+1}</div></div></section>`)});
  pg.push(`<section class="pg"><div class="paper done"><div class="big">🎉</div><h2>Alhamdulillah, ${j.name} selesai!</h2><p class="soft">Kalau semua halaman sudah lancar, lanjut ke jilid berikutnya bersama guru.</p><button class="btn" id="toTop">Kembali ke halaman 1</button></div></section>`);
  const bk=$("book");bk.innerHTML=pg.join("");
