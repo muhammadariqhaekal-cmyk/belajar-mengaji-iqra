@@ -45,6 +45,9 @@ body{overflow:hidden}
 .paper.dense .row{font-size:min(7.4cqw,6cqh);padding:0}
 .paper.dense .row .g{gap:.16em}
 .row i{font-style:normal}
+/* lam alif: fathah diletakkan di atas tiang lam (kanan) */
+.la{position:relative}
+.la::after{content:"";position:absolute;top:.26em;right:.05em;width:.2em;height:.055em;border-radius:.03em;background:currentColor;transform:rotate(-20deg);pointer-events:none}
 .pf{text-align:center;font-size:13px;color:var(--soft);font-weight:600}
 /* sampul */
 .cover{justify-content:center;text-align:center;gap:2.5cqh;padding:5cqh 7cqw}
@@ -147,6 +150,7 @@ const J={1:{name:"Jilid 1",sub:"Huruf tunggal berharakat fathah",ic:"أَ بَ",
  2:{name:"Jilid 2",sub:"Huruf sambung dan bacaan panjang",ic:"بَا",pages:null,build:build2,
  tips:["Fathah yang diikuti alif dibaca <b>panjang dua ketukan</b>: بَا dibaca <b>baa</b>.","Huruf yang bersambung berubah bentuk di awal, tengah, dan akhir kata. Kotak kuning menunjukkan bentuk-bentuk itu.","Baca <b>satu kata sekaligus</b> dari kanan ke kiri, tidak dipotong per huruf.","Pindah halaman setelah anak lancar membaca seluruh halaman tanpa salah."]},3:{name:"Jilid 3",sub:"Kasrah dan dhammah",ic:"بِ بُ"},
  4:{name:"Jilid 4",sub:"Tanwin, sukun, qalqalah",ic:"بً"},5:{name:"Jilid 5",sub:"Alif lam, tasydid, waqaf",ic:"الْ"},6:{name:"Jilid 6",sub:"Nun mati, tanwin, fawatih",ic:"الٓمٓ"}};
+const la=s=>String(s).replace(/لَا/g,'<span><span class="la">لا</span></span>');
 const PAL=[["#E4B23E","#6E5319","mu"],["#0F936A","#0B4F39"],["#F2705F","#7A2E24"],["#36628B","#1B3550"],["#3290F0","#12457A"],["#0F936A","#0B4F39"]];
 
 function pick(){$("pick").hidden=false;$("read").hidden=true;$("ttl").innerHTML="Buku <b>Iqra'</b>";$("sub").textContent="Pilih jilid yang sedang dibaca";$("back").href="../index.html#belajar";$("back").onclick=null;
@@ -159,8 +163,8 @@ function open(n){const j=J[n];if(!j||!j.build)return pick();if(!j.pages)j.pages=
  const tot=j.pages.length,pg=[];
  pg.push(`<section class="pg"><div class="paper cover"><div class="big ar">${j.ic}</div><h2>Buku Iqra' <b>${j.name}</b></h2><div class="sub">${j.sub} · ${tot} halaman</div><div class="tip"><b>Petunjuk untuk guru dan orang tua</b><ol>${j.tips.map(t=>`<li>${t}</li>`).join("")}</ol></div><div class="sub">Geser ke kiri untuk mulai membaca ›</div></div></section>`);
  j.pages.forEach((p,i)=>{pg.push(`<section class="pg"><div class="paper${p.dense?" dense":""}"><div class="ph"><span>${j.name}</span><span>${p.head||(p.kind==="new"?"Huruf baru":p.kind==="rev"?"Ulangan":"Ulangan semua huruf")}</span></div>${
-   p.neu?`<div class="new${p.sm?" sm":""}">${p.neu.map(x=>`<b>${x}</b>`).join("")}${p.cap?`<span class="cap">${p.cap}</span>`:""}</div>`:`<div class="lbl"><span>${p.label||(p.kind==="rev"?"Ulangan":"Ulangan semua huruf")}</span></div>`
-  }<div class="rows">${p.rows.map(r=>`<div class="row">${r.map(g=>`<span class="g">${g.split(" ").map(x=>`<i>${x}</i>`).join("")}</span>`).join("")}</div>`).join("")}</div><div class="pf">${i+1}</div></div></section>`)});
+   p.neu?`<div class="new${p.sm?" sm":""}">${p.neu.map(x=>`<b>${la(x)}</b>`).join("")}${p.cap?`<span class="cap">${p.cap}</span>`:""}</div>`:`<div class="lbl"><span>${p.label||(p.kind==="rev"?"Ulangan":"Ulangan semua huruf")}</span></div>`
+  }<div class="rows">${p.rows.map(r=>`<div class="row">${r.map(g=>`<span class="g">${g.split(" ").map(x=>`<i>${la(x)}</i>`).join("")}</span>`).join("")}</div>`).join("")}</div><div class="pf">${i+1}</div></div></section>`)});
  pg.push(`<section class="pg"><div class="paper done"><div class="big">🎉</div><h2>Alhamdulillah, ${j.name} selesai!</h2><p class="soft">Kalau semua halaman sudah lancar, lanjut ke jilid berikutnya bersama guru.</p><button class="btn" id="toTop">Kembali ke halaman 1</button></div></section>`);
  const bk=$("book");bk.innerHTML=pg.join("");
  $("jump").innerHTML=[`<option value="0">Sampul</option>`,...j.pages.map((p,i)=>`<option value="${i+1}">Halaman ${i+1} / ${tot}</option>`),`<option value="${tot+1}">Selesai</option>`].join("");

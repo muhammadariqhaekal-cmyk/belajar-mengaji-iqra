@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini Games Hijaiyah</title>
-<meta name="claude:search" content="Permainan belajar huruf hijaiyah untuk anak: Pasangkan Huruf, kartu memori yang memasangkan huruf Arab dengan bacaan latinnya, Tebak Bunyi, mendengarkan bunyi huruf lalu memilih huruf yang benar dalam 10 soal dengan skor dan bintang, dan Puzzle Huruf, menyusun kepingan gambar huruf hijaiyah (4 atau 9 keping) dengan cara digeser atau diketuk.">
+<meta name="claude:search" content="Permainan belajar huruf hijaiyah untuk anak: Pasangkan Huruf, kartu memori yang memasangkan huruf Arab dengan bacaan latinnya, Tebak Bunyi, mendengarkan bunyi huruf lalu memilih huruf yang benar dalam 10 soal dengan skor dan bintang, dan Puzzle Huruf, menyusun kepingan gambar huruf hijaiyah (4 atau 9 keping) dengan cara digeser atau diketuk, Pancing Huruf, memancing ikan yang membawa huruf sesuai bunyi yang terdengar, dan Kereta Hijaiyah, menyusun gerbong huruf sesuai urutan alif sampai ya.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../common.css">
@@ -57,6 +57,43 @@
 .pc.no{animation:shake .4s}
 .pzname{text-align:center;margin:16px 0 4px}
 .pzname b{font-size:28px}
+/* ---- Pancing Huruf ---- */
+.sea{position:relative;height:min(62vh,460px);border:1.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;background:linear-gradient(#bfe6ff 0 22%,#3fa7e6 22% 23%,#2b8fd3 23%,#1f6fb0 100%);touch-action:manipulation}
+.sea .boat{position:absolute;left:50%;top:4%;transform:translateX(-50%);font-size:44px;z-index:3;pointer-events:none}
+.sea .line{position:absolute;width:2px;background:#17140F;transform-origin:top center;z-index:2;pointer-events:none}
+.sea .wave{position:absolute;left:0;right:0;top:20%;height:14px;background:radial-gradient(circle at 10px -4px,transparent 10px,#3fa7e6 11px) 0 0/20px 14px repeat-x;z-index:1}
+.fish{position:absolute;left:0;top:0;width:96px;height:62px;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fish svg{position:absolute;inset:0;width:100%;height:100%}
+.fish.l svg{transform:scaleX(-1)}
+.fish b{position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);width:44px;height:44px;border-radius:50%;background:#FFFDF8;border:1.5px solid #17140F;display:grid;place-items:center;font:700 30px/1 "Scheherazade New",serif;color:#17140F;padding-top:4px}
+.fish.no{animation:shake .4s}
+.bubble{position:absolute;bottom:-20px;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);animation:up 6s linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-480px)}}
+.hear{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 12px}
+.hear button{width:60px;height:60px;border-radius:50%;background:#3290F0;color:#fff;font-size:28px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 #12457A}
+/* ---- Kereta Hijaiyah ---- */
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mode button{border-radius:22px;padding:18px 12px;color:#fff;font-size:19px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.mode button small{display:block;font-size:13px;font-weight:600;opacity:.92}
+.rail{position:relative;margin:8px 0 6px;padding:10px 0 18px;overflow:hidden}
+.rail::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:6px;background:repeating-linear-gradient(90deg,#6E665C 0 14px,transparent 14px 22px),#b9ad9c;border-top:2px solid #6E665C}
+.train{display:flex;flex-direction:row-reverse;justify-content:flex-start;align-items:flex-end;gap:4px;transition:transform 1.6s ease-in}
+.train.go{transform:translateX(140%)}
+.loco{flex:none;font-size:var(--cw);line-height:1;transform:scaleX(-1)}
+.car{flex:none;width:var(--cw);height:calc(var(--cw) * .86);border:1.5px solid var(--ink);border-radius:10px 10px 6px 6px;display:grid;place-items:center;font:700 calc(var(--cw) * .5)/1 "Scheherazade New",serif;position:relative;background:#FFFDF8;padding-top:4px}
+.car::before,.car::after{content:"";position:absolute;bottom:-9px;width:14px;height:14px;border-radius:50%;background:#17140F;border:3px solid #6E665C}
+.car::before{left:12%}.car::after{right:12%}
+.car.empty{border-style:dashed;background:rgba(255,255,255,.5);color:rgba(23,20,15,.22)}
+.car.empty.blind{color:transparent}
+.car.in{animation:snap .3s}
+.yard{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px;margin:22px 0 8px}
+.yard .car{cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.yard .car.no{animation:shake .4s}
+.yard .car.gone{visibility:hidden}
+.stations{display:flex;justify-content:center;gap:6px;margin:4px 0 10px}
+.stations i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card)}
+.stations i.ok{background:#0F936A}.stations i.on{background:#E4B23E}
+
 
 </style>
 </head>
@@ -67,6 +104,8 @@
   <button id="gMem" style="background:#d6486e"><i class="ar">ب</i><span><b>Pasangkan Huruf</b><small>Cari pasangan huruf dan bacaannya</small><br><small id="bMem"></small></span></button>
   <button id="gSnd" style="background:#5c6bc0"><i>🔊</i><span><b>Tebak Bunyi</b><small>Dengar bunyinya, pilih hurufnya</small><br><small id="bSnd"></small></span></button>
   <button id="gPz" style="background:#e08a1e"><i>🧩</i><span><b>Puzzle Huruf</b><small>Susun kepingan sampai hurufnya utuh</small><br><small id="bPz"></small></span></button>
+  <button id="gFish" style="background:#1f6fb0"><i>🎣</i><span><b>Pancing Huruf</b><small>Dengar bunyinya, pancing ikannya</small><br><small id="bFish"></small></span></button>
+  <button id="gTrain" style="background:#0F936A"><i>🚂</i><span><b>Kereta Hijaiyah</b><small>Susun gerbong dari alif sampai ya</small><br><small id="bTrain"></small></span></button>
  </div>
  <div id="play" hidden></div>
 </div>
@@ -79,8 +118,8 @@ const K=IQ.key("iq-game");let G=IQ.LS.get(K,{mem:0,snd:0});
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const burst=()=>{const s=document.createElement("div");s.className="burst";s.textContent="⭐";document.body.appendChild(s);setTimeout(()=>s.remove(),1000)};
 let au=null;const snd=i=>{try{if(au)au.pause();au=new Audio("../jilid1/audio/"+String(i).padStart(2,"0")+".mp3?v=2");au.play().catch(()=>{})}catch(e){}};
-function home(){$("home").hidden=false;$("play").hidden=true;$("ttl").textContent="Mini Games";$("sub").textContent="Main sambil mengenal huruf";$("back").href="../index.html#belajar";$("back").onclick=null;
- $("bMem").textContent=G.mem?"Rekor: "+G.mem+" langkah":"";$("bSnd").textContent=G.snd?"Skor terbaik: "+G.snd+"/10":"";$("bPz").textContent=G.pz?G.pz+" puzzle selesai":""}
+function home(){if(typeof stopFish==="function")stopFish();$("home").hidden=false;$("play").hidden=true;$("ttl").textContent="Mini Games";$("sub").textContent="Main sambil mengenal huruf";$("back").href="../index.html#belajar";$("back").onclick=null;
+ $("bMem").textContent=G.mem?"Rekor: "+G.mem+" langkah":"";$("bSnd").textContent=G.snd?"Skor terbaik: "+G.snd+"/10":"";$("bPz").textContent=G.pz?G.pz+" puzzle selesai":"";$("bFish").textContent=G.fish?"Skor terbaik: "+G.fish+"/10":"";$("bTrain").textContent=G.train?"Stasiun terjauh: "+G.train+"/7":""}
 function start(t,s){$("home").hidden=true;$("play").hidden=false;$("ttl").textContent=t;$("sub").textContent=s;$("back").href="#";$("back").onclick=e=>{e.preventDefault();home()}}
 /* pilih huruf yang bunyi latinnya tidak sama (dua "ha" tidak diambil bersama) */
 function pickN(n){const used=new Set(),out=[];for(const i of shuf([...H.keys()])){if(used.has(H[i][1]))continue;used.add(H[i][1]);out.push(i);if(out.length===n)break}return out}
@@ -154,6 +193,57 @@ async function pzRun(n){try{await document.fonts.load('700 100px "Scheherazade N
   $("play").innerHTML=`<div class="card end"><b>🧩⭐</b><h2>Hebat, ${qs.length} puzzle selesai!</h2><p>Huruf: <span class="ar" style="font-size:30px">${qs.map(i=>H[i][0]).join(" ")}</span></p><button class="btn" id="again">Main lagi</button> <button class="btn g" id="out">Pilih permainan</button></div>`;
   $("again").onclick=()=>pzRun(n);$("out").onclick=home};
  round()}
+
+/* ---- Pancing Huruf ---- */
+let fishRAF=0;const stopFish=()=>{cancelAnimationFrame(fishRAF);fishRAF=0};
+const FC=["#F2705F","#E4B23E","#0F936A","#F49AC1","#9B7BE0","#FF9F43"];
+const fishSVG=c=>`<svg viewBox="0 0 96 62" aria-hidden="true"><path d="M8 31 C22 6 62 4 80 31 C62 58 22 56 8 31Z" fill="${c}" stroke="#17140F" stroke-width="2"/><path d="M80 31 L95 14 L92 31 L95 48Z" fill="${c}" stroke="#17140F" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="26" r="3.2" fill="#17140F"/></svg>`;
+$("gFish").onclick=()=>{start("Pancing Huruf","Dengarkan bunyinya, lalu pancing ikannya");
+ const qs=pickN(10);let n=0,score=0;
+ const ask=()=>{stopFish();if(n>=10)return done();const a=qs[n],opts=shuf([a,...pickN(10).filter(i=>i!==a&&H[i][1]!==H[a][1]).slice(0,3)]);let miss=false,lock=false;
+  $("play").innerHTML=`<div class="hud"><span>Ikan <b>${n+1}</b>/10</span><span>Skor: <b>${score}</b></span></div><div class="hear"><button id="say" aria-label="Putar bunyi">🔊</button><span class="soft">Ikan mana yang bunyinya ini?</span></div><div class="sea" id="sea"><div class="wave"></div><div class="boat">🛶</div><div class="line" id="ln" style="height:0"></div>${[1,2,3,4,5].map(k=>`<i class="bubble" style="left:${k*17}%;animation-delay:${k*1.1}s"></i>`).join("")}</div><div class="msg" id="msg"></div>`;
+  const sea=$("sea"),W=sea.clientWidth,Hh=sea.clientHeight,top0=Hh*.3,band=(Hh*.68-62)/opts.length;
+  const fs=opts.map((i,k)=>{const el=document.createElement("div");el.className="fish";el.innerHTML=fishSVG(FC[(n+k)%FC.length])+`<b>${H[i][0]}</b>`;sea.appendChild(el);
+   const sp=(.5+Math.random()*.6)*(W/420)*(Math.random()<.5?-1:1);return{i,el,x:Math.random()*(W-96),y:top0+k*band+Math.random()*band*.4,vx:sp,t:Math.random()*6}});
+  const tick=()=>{fs.forEach(f=>{if(f.hook)return;f.x+=f.vx;f.t+=.04;if(f.x<-10){f.x=-10;f.vx*=-1}if(f.x>W-86){f.x=W-86;f.vx*=-1}
+    f.el.classList.toggle("l",f.vx>0);f.el.style.transform=`translate(${f.x}px,${f.y+Math.sin(f.t)*6}px)`});fishRAF=requestAnimationFrame(tick)};tick();
+  $("say").onclick=()=>snd(a);setTimeout(()=>snd(a),300);
+  fs.forEach(f=>f.el.onclick=()=>{if(lock)return;
+   if(f.i===a){lock=true;f.hook=1;if(!miss)score++;$("msg").textContent=miss?"Nah, itu dia!":"MasyaAllah, dapat! 🎣";snd(a);
+    const ln=$("ln"),bx=W/2,by=Hh*.14,fx=f.x+48,fy=f.y+31,t0=performance.now();
+    const pull=now=>{const p=Math.min(1,(now-t0)/900),drop=Math.min(1,p*2),rise=Math.max(0,p*2-1);
+     const cy=fy-(fy-by)*rise,cx=fx-(fx-bx)*rise;const tx=bx+(cx-bx)*drop,ty=by+(cy-by)*drop;
+     const len=Math.hypot(tx-bx,ty-by),ang=Math.atan2(tx-bx,ty-by);ln.style.cssText=`left:${bx}px;top:${by}px;height:${len}px;transform:rotate(${-ang}rad)`;
+     if(rise>0)f.el.style.transform=`translate(${cx-48}px,${cy-31}px) rotate(-70deg)`;
+     if(p<1)requestAnimationFrame(pull);else{f.el.remove();ln.style.height=0;burst();n++;setTimeout(ask,600)}};requestAnimationFrame(pull)}
+   else{miss=true;f.el.classList.remove("no");void f.el.offsetWidth;f.el.classList.add("no");f.vx=-f.vx*1.8;$("msg").textContent="Bukan yang itu. Dengarkan lagi ya 😊";snd(a)}})};
+ const done=()=>{stopFish();IQ.act("game","Mini game · Pancing Huruf","games/index.html");const best=score>(G.fish||0);if(best){G.fish=score;IQ.LS.set(K,G)}if(score>=7)burst();
+  $("play").innerHTML=`<div class="card end"><b>${score>=9?"🐟🐟🐟":score>=7?"🐟🐟":"🐟"}</b><h2>Dapat ${score} ikan dari 10</h2><p>${best?"Skor terbaik baru!":"Terus berlatih ya!"}</p><button class="btn" id="again">Main lagi</button> <button class="btn g" id="out">Pilih permainan</button></div>`;
+  $("again").onclick=()=>$("gFish").onclick();$("out").onclick=home};
+ ask()};
+
+/* ---- Kereta Hijaiyah ---- */
+$("gTrain").onclick=()=>{stopFish();start("Kereta Hijaiyah","Pilih cara bermain");
+ $("play").innerHTML=`<div class="mode"><button id="mHint" style="background:#0F936A">Belajar<small>Gerbong kosong diberi huruf samar</small></button><button id="mBlind" style="background:#F2705F">Tantangan<small>Tanpa petunjuk</small></button></div><p class="soft" style="margin-top:16px">Ada 7 stasiun. Di tiap stasiun, ketuk gerbong huruf sesuai urutan hijaiyah, mulai dari yang paling dekat dengan lokomotif.</p>`;
+ $("mHint").onclick=()=>trainRun(false);$("mBlind").onclick=()=>trainRun(true)};
+function trainRun(blind){const N=4,S=Math.ceil(H.length/N);let st=0;
+ const cw=Math.max(48,Math.min(76,Math.floor((Math.min(innerWidth,720)-32-8*(N+1))/(N+1.3))));
+ const station=()=>{if(st>=S)return finish();const seg=[...Array(N).keys()].map(k=>st*N+k).filter(i=>i<H.length);let nx=0,lock=false;
+  $("sub").textContent=`Stasiun ${st+1} dari ${S} · ${blind?"tantangan":"belajar"}`;
+  $("play").innerHTML=`<div class="stations">${[...Array(S).keys()].map(k=>`<i class="${k<st?"ok":k===st?"on":""}"></i>`).join("")}</div>
+   <div class="rail" style="--cw:${cw}px"><div class="train" id="tn"><span class="loco">🚂</span>${seg.map((i,k)=>`<span class="car empty ${blind?"blind":""}" data-s="${k}">${H[i][0]}</span>`).join("")}</div></div>
+   <div class="msg" id="msg">Mana huruf sesudah ${st===0?"lokomotif":H[seg[0]-1][0]}?</div>
+   <div class="yard" style="--cw:${cw}px" id="yd">${shuf(seg.map((i,k)=>({i,k}))).map(o=>`<button class="car" data-k="${o.k}" style="background:${FC[o.k%FC.length]};color:#17140F" aria-label="Gerbong">${H[o.i][0]}</button>`).join("")}</div>`;
+  $("yd").onclick=e=>{const b=e.target.closest(".car");if(!b||lock||b.classList.contains("gone"))return;const k=+b.dataset.k;snd(seg[k]);
+   if(k===nx){b.classList.add("gone");const slot=$("tn").querySelector(`[data-s="${k}"]`);slot.className="car in";slot.style.background=b.style.background;nx++;
+    if(nx===seg.length){lock=true;$("msg").textContent="Tuut tuut! Keretanya berangkat 🚂";setTimeout(()=>$("tn").classList.add("go"),400);
+     st++;if(st>(G.train||0)){G.train=st;IQ.LS.set(K,G)}setTimeout(station,2200)}
+    else $("msg").innerHTML=`Pas! Sekarang huruf sesudah <span class="ar" style="font-size:28px">${H[seg[k]][0]}</span>`}
+   else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("msg").textContent="Belum urutannya, coba yang lain 😊"}}};
+ const finish=()=>{IQ.act("game","Mini game · Kereta Hijaiyah","games/index.html");burst();
+  $("play").innerHTML=`<div class="card end"><b>🚂🎉</b><h2>MasyaAllah, kereta sampai di stasiun terakhir!</h2><p>Semua huruf dari alif sampai ya sudah tersusun.</p><button class="btn" id="again">Main lagi</button> <button class="btn g" id="out">Pilih permainan</button></div>`;
+  $("again").onclick=()=>$("gTrain").onclick();$("out").onclick=home};
+ station()}
 IQ.seen("game","Mini games","games/index.html");
 home();
 }
